@@ -69,6 +69,17 @@ export class Workstation {
     private elapsed = () => (performance.now() - this.t0) / 1000;
     private quackT = -10;
 
+    // Risoluzione adattiva: si parte dalla massima e si scende a gradini solo se, mentre la scena
+    // disegna, i fotogrammi arrivano più lenti del ritmo normale dello schermo (misurato a scena
+    // ferma: un iPhone in risparmio energetico va a 30 al secondo, e non è colpa della scena).
+    private dpr = 1;
+    private readonly minDpr = 1;
+    private baseInterval = 0; // 0 = non ancora misurato: niente adattamento
+    private lastFrame = 0;
+    private frameAvg = 16.7;
+    private slowFrames = 0;
+    private skipFrames = 0;
+
     private readonly poses = {
         intro: pose(0, 2.55, 3.35, 0, 1.08, -1.39, 0),
         hero: pose(0, 3.6, 10.6, 0, 0.75, -0.3, 0.17),
@@ -78,7 +89,8 @@ export class Workstation {
 
     constructor(canvas: HTMLCanvasElement, private opts: WorkstationOptions) {
         this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, opts.mobile ? 1.6 : 2));
+        this.dpr = Math.min(window.devicePixelRatio || 1, opts.mobile ? 1.6 : 2);
+        this.renderer.setPixelRatio(this.dpr);
         this.renderer.outputColorSpace = THREE.SRGBColorSpace;
         this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
         this.renderer.toneMappingExposure = 1.02;
@@ -532,6 +544,40 @@ export class Workstation {
     // ------------------------------------------------------------------
     // Aggiornamento
     // ------------------------------------------------------------------
+    /**
+     * Prepara in anticipo tutto quello che la scheda grafica deve compilare o caricare
+     * (materiali e texture di ogni oggetto). Senza, ogni oggetto alla sua prima comparsa
+     * bloccava lo scroll: fino a 150 ms quando arrivano i libri con la bussola.
+     * Da chiamare quando la pagina è ferma (dopo l'intro).
+     */
+    async warmUp() {
+        if (!this.running) this.baseInterval = await this.measureFrameInterval();
+        const textures = new Set<THREE.Texture>();
+        this.scene.traverse((o) => {
+            const m = (o as THREE.Mesh).material;
+            for (const mat of Array.isArray(m) ? m : m ? [m] : []) {
+                for (const v of Object.values(mat)) if (v instanceof THREE.Texture) textures.add(v);
+            }
+        });
+        try {
+            for (const t of textures) this.renderer.initTexture(t);
+            for (const it of this.appears) it.node.visible = true;
+            await this.renderer.compileAsync(this.scene, this.camera);
+        } catch {
+            // senza compilazione anticipata si torna al comportamento di prima: nessun danno
+        }
+        // Un fotogramma con la postazione completa carica forme e ombre di ogni oggetto.
+        // Nello stesso task si ridisegna subito la posizione vera (letta qui: durante l'attesa
+        // lo scroll può averla cambiata), quindi a schermo non si vede.
+        const saved = this.progress;
+        this.progress = 1;
+        this.apply();
+        this.render();
+        this.progress = saved;
+        this.apply();
+        this.render();
+    }
+
     setSize(w: number, h: number) {
         this.width = Math.max(1, w);
         this.height = Math.max(1, h);
@@ -704,8 +750,48 @@ export class Workstation {
         this.renderer.render(this.scene, this.camera);
     }
 
-    private tick = () => {
+    /** Intervallo tipico tra due fotogrammi a scena ferma (mediana di 24 fotogrammi vuoti). */
+    private measureFrameInterval() {
+        return new Promise<number>((resolve) => {
+            const dts: number[] = [];
+            let last = 0;
+            const step = (now: number) => {
+                // se intanto la scena ha ripreso a disegnare la misura non vale: niente adattamento
+                if (this.running) return resolve(0);
+                if (last) dts.push(now - last);
+                last = now;
+                if (dts.length < 24) requestAnimationFrame(step);
+                else resolve(dts.sort((a, b) => a - b)[12]);
+            };
+            requestAnimationFrame(step);
+        });
+    }
+
+    /** Se i fotogrammi arrivano lenti per un po', abbassa la risoluzione di un gradino. */
+    private watchFrameRate(now: number) {
+        const dt = now - this.lastFrame;
+        this.lastFrame = now;
+        if (this.skipFrames > 0) {
+            // i primi fotogrammi dopo una ripartenza o un cambio di risoluzione non fanno testo
+            this.skipFrames--;
+            return;
+        }
+        if (!this.baseInterval || dt > 250) return; // non ancora misurato, o scheda in pausa
+        this.frameAvg += (dt - this.frameAvg) * 0.1;
+        this.slowFrames = this.frameAvg > this.baseInterval * 1.35 ? this.slowFrames + 1 : 0;
+        if (this.slowFrames > 45 && this.dpr > this.minDpr) {
+            this.dpr = Math.max(this.minDpr, Math.round((this.dpr - 0.25) * 4) / 4);
+            this.renderer.setPixelRatio(this.dpr);
+            this.renderer.setSize(this.width, this.height, false);
+            this.slowFrames = 0;
+            this.frameAvg = this.baseInterval;
+            this.skipFrames = 20;
+        }
+    }
+
+    private tick = (now: number) => {
         if (!this.running) return;
+        this.watchFrameRate(now);
         const time = this.elapsed();
         // vapore della tazza
         for (const st of this.steam) {
@@ -748,6 +834,9 @@ export class Workstation {
     start() {
         if (this.running) return;
         this.running = true;
+        this.skipFrames = 10;
+        this.lastFrame = performance.now();
+        if (this.baseInterval) this.frameAvg = this.baseInterval;
         this.raf = requestAnimationFrame(this.tick);
     }
 

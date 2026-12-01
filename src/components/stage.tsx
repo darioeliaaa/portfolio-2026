@@ -112,6 +112,19 @@ export default function Stage() {
             } catch {}
             ws?.setIntro(1);
             updateLoop();
+            scheduleWarmUp();
+        };
+
+        // a intro finita, nei momenti liberi: prepara tutti gli oggetti prima che lo scroll li chiami
+        let warmed = false;
+        const scheduleWarmUp = () => {
+            if (warmed || !ws) return;
+            warmed = true;
+            const run = () => {
+                if (!disposed) ws?.warmUp().catch(() => undefined);
+            };
+            if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(run, { timeout: 1500 });
+            else setTimeout(run, 300); // Safari
         };
 
         if (playIntro) {
@@ -242,6 +255,7 @@ export default function Stage() {
                 } else {
                     ws.setIntro(1);
                     finishIntro();
+                    scheduleWarmUp(); // senza intro finishIntro esce subito: va chiamato qui
                 }
             } catch (err) {
                 console.warn("Scena 3D non disponibile:", err);
