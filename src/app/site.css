@@ -561,6 +561,10 @@
 .site-footer__credit {
     color: #8a8a8a;
 }
+.site-footer__links {
+    display: flex;
+    gap: 16px;
+}
 @media (max-width: 760px) {
     .site-footer {
         flex-wrap: wrap;

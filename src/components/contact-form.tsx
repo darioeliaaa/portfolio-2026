@@ -186,7 +186,10 @@ export default function ContactForm() {
                 </div>
                 {errors.message && <p id="err-message" className="cform__err">{errors.message}</p>}
                 <p id="hint-message" className="cform__privacy muted">
-                    Non condividerò mai i tuoi dati con nessun altro. Promesso.
+                    Uso i tuoi dati solo per risponderti, e non li cedo a nessuno.{" "}
+                    <a href="/privacy" className="link-u">
+                        Informativa privacy
+                    </a>
                 </p>
             </div>
             {sendError && (

@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return [
         { url: config.site, lastModified, changeFrequency: "monthly", priority: 1 },
         { url: `${config.site}/cv`, lastModified, changeFrequency: "monthly", priority: 0.7 },
+        { url: `${config.site}/privacy`, lastModified, changeFrequency: "yearly", priority: 0.2 },
         ...SORTED_PROJECTS.map((p) => ({
             url: `${config.site}${projectHref(p.id)}`,
             lastModified,

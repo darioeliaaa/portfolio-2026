@@ -12,15 +12,20 @@ export default function SiteFooter() {
                 {config.author} <span aria-hidden>✳</span> <span className="paren">2023 – presente</span>
             </span>
             <span className="site-footer__credit">Progettato e scritto in Calabria, su un MacBook Air M4</span>
-            {pathname === "/" ? (
-                <button type="button" className="paren" onClick={() => scrollToId("top")}>
-                    Torna su
-                </button>
-            ) : (
-                <a href="/" className="paren">
-                    Home
+            <span className="site-footer__links">
+                <a href="/privacy" className="paren">
+                    Privacy e cookie
                 </a>
-            )}
+                {pathname === "/" ? (
+                    <button type="button" className="paren" onClick={() => scrollToId("top")}>
+                        Torna su
+                    </button>
+                ) : (
+                    <a href="/" className="paren">
+                        Home
+                    </a>
+                )}
+            </span>
         </footer>
     );
 }

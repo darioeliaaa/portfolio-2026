@@ -72,11 +72,10 @@ const config = {
      */
     calendly: "https://calendly.com/darioelia61/30min",
     /**
-     * Dove arrivano i messaggi del form contatti. Lo legge solo il server
-     * (src/app/api/contact/route.ts), quindi non finisce mai nel bundle né
-     * viene stampato come testo nella pagina — è `email` qui sopra a decidere
-     * cosa è visibile — e non diventa l'ennesimo indirizzo raccolto dagli
-     * scraper. Sovrascrivibile con la variabile CONTACT_TO_EMAIL.
+     * Dove arrivano i messaggi del form contatti (src/app/api/contact/route.ts,
+     * sovrascrivibile con la variabile CONTACT_TO_EMAIL). È anche il contatto
+     * del titolare nell'informativa /privacy, l'unica pagina che lo mostra:
+     * home, contatti e CV mostrano solo `email` qui sopra.
      */
     contactEmail: "darioelia61@gmail.com",
     /**
