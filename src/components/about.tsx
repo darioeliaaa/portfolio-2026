@@ -141,7 +141,7 @@ export default function About() {
                                     {e.startDate} — {e.endDate}
                                 </p>
                                 <p className="path__kind">
-                                    {e.current && <span className="path__dot" aria-label="in corso" />}
+                                    {e.current && <span className="path__dot" role="img" aria-label="in corso" />}
                                     {e.kind === "education" ? "Formazione" : "Esperienza"}
                                 </p>
                             </div>

@@ -18,7 +18,8 @@ npm run build      # build di produzione
 |---|---|
 | Nome, ruoli, testi brevi, link social, Calendly, CV, foto | `src/data/config.ts` |
 | Skill (37) e loro descrizioni, percorso di studio ed esperienze | `src/data/skill-keys.ts`, `src/data/constants.ts` |
-| Progetti (universitari, lavori, dimostrativi) | `src/data/projects.tsx` |
+| Progetti (universitari, lavori, dimostrativi) e loro ordine | `src/data/projects.tsx` |
+| Pagina di ogni progetto (`/progetti/ohima`, …), generata dagli stessi dati | `src/app/progetti/[slug]/page.tsx` |
 | Gallerie delle schermate | `src/data/galleries.ts` + `public/assets/gallery/` |
 | Listino | `src/data/pricing-plans.ts` |
 | Curriculum (pagina /cv) | `src/app/cv/cv-data.ts` + `public/Dario_Elia_CV.pdf` |

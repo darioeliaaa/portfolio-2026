@@ -282,7 +282,7 @@ export const projects: Project[] = [
         title: "Dario Elia - Portfolio",
         src: "/assets/projects-screenshots/portfolio/v2.jpg",
         live: "https://www.darioelia.it",
-        github: "https://github.com/darioeliaaa/Dario-portfolio",
+        github: "https://github.com/darioeliaaa/portfolio-2026",
         skills: {
             frontend: ["TypeScript", "Next.js", "Three.js", "GSAP"],
             backend: [],
@@ -319,7 +319,12 @@ export const projects: Project[] = [
                         Partiva dal template open source di Naresh Khatri, che ho riscritto e personalizzato: sezioni,
                         gallerie, form contatti, CV e SEO. La tastiera 3D era una scena Spline: l&apos;ho riscritta
                         da zero in Three.js, con 37 tasti generati da codice, uno per ogni tecnologia che uso o che ho
-                        studiato. Le schermate della galleria qui sopra sono di quella versione.
+                        studiato. Le schermate della galleria qui sopra sono di quella versione, e il suo codice è
+                        ancora su{" "}
+                        <a href="https://github.com/darioeliaaa/Dario-portfolio" target="_blank" rel="noopener noreferrer">
+                            GitHub
+                        </a>
+                        .
                     </p>
                 </div>
             );
@@ -713,3 +718,34 @@ export const projects: Project[] = [
         },
     },
 ];
+
+/** Ordine in cui compaiono i progetti, sulla home e nelle pagine dei singoli progetti. */
+const ORDER = [
+    "tripify",
+    "moneymind",
+    "wavely",
+    "bulloneco",
+    "ohima",
+    "portfolio",
+    "ottone",
+    "piccantomane",
+    "sidero",
+    "pelaggi",
+    "trediciTattoo",
+    "unaNotteDiStelle",
+];
+export const SORTED_PROJECTS = [...projects].sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+
+export const GROUP_LABEL: Record<ProjectGroup, string> = {
+    universitari: "Universitario",
+    lavori: "Lavoro",
+    dimostrativi: "Dimostrativo",
+};
+
+/** La nota del gruppo, mostrata accanto allo stack: solo per i dimostrativi, che vanno spiegati. */
+export const groupNoteOf = (p: Project) => (p.group === "dimostrativi" ? PROJECT_GROUPS.find((g) => g.id === "dimostrativi")!.note : null);
+
+/** Indirizzo della pagina del progetto: "trediciTattoo" → "tredici-tattoo". */
+export const projectSlug = (id: string) => id.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase());
+export const projectHref = (id: string) => `/progetti/${projectSlug(id)}`;
+export const projectBySlug = (slug: string) => projects.find((p) => projectSlug(p.id) === slug);

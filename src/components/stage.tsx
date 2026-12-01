@@ -49,7 +49,9 @@ function RoleTyper() {
         return () => window.clearTimeout(timer);
     }, []);
     return (
-        <p className="hero__role mono" aria-label={config.roles.join(", ")}>
+        <p className="hero__role mono">
+            {/* chi usa un lettore di schermo sente tutti i ruoli una volta, non la scrittura lettera per lettera */}
+            <span className="sr-only">{config.roles.join(", ")}</span>
             <span aria-hidden>
                 <span className="hero__prompt">&gt;</span> {text}
                 <span className="hero__caret" />
@@ -79,7 +81,11 @@ export default function Stage() {
         try {
             seen = sessionStorage.getItem("intro-vista") === "1";
         } catch {}
-        const playIntro = !reduced && !seen;
+        // Chi arriva da un link a una sezione (/#progetti, /#contatti: header di /cv, pagine dei
+        // progetti) vuole quella sezione: l'intro lo riporterebbe in cima con lo scroll bloccato.
+        const hash = decodeURIComponent(location.hash.slice(1));
+        const goingToSection = hash !== "" && hash !== "top" && document.getElementById(hash) !== null;
+        const playIntro = !reduced && !seen && !goingToSection;
 
         let ws: Workstation | null = null;
         let disposed = false;

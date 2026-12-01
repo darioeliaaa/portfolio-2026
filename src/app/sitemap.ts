@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { config } from "@/data/config";
+import { SORTED_PROJECTS, projectHref } from "@/data/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
     // la data dell'ultima pubblicazione: dice a Google quando ripassare
@@ -7,5 +8,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return [
         { url: config.site, lastModified, changeFrequency: "monthly", priority: 1 },
         { url: `${config.site}/cv`, lastModified, changeFrequency: "monthly", priority: 0.7 },
+        ...SORTED_PROJECTS.map((p) => ({
+            url: `${config.site}${projectHref(p.id)}`,
+            lastModified,
+            changeFrequency: "monthly" as const,
+            priority: 0.6,
+        })),
     ];
 }

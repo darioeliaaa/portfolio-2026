@@ -113,7 +113,7 @@ const config = {
 
     // for github stars button
     githubUsername: "darioeliaaa",
-    githubRepo: "Dario-portfolio",
+    githubRepo: "portfolio-2026",
 
     /**
      * L'immagine di anteprima social è GENERATA da src/app/opengraph-image.tsx

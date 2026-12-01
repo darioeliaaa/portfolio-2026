@@ -1,32 +1,19 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { PROJECT_GROUPS, projects, type Project, type ProjectGroup } from "@/data/projects";
+import { GROUP_LABEL, PROJECT_GROUPS, SORTED_PROJECTS, groupNoteOf, projectHref, type Project, type ProjectGroup } from "@/data/projects";
 import { ScrollTrigger } from "@/lib/scroll";
 import SectionTitle from "./section-title";
 import ProjectDialog from "./project-dialog";
 import CarouselCount from "./carousel-count";
 
-const ORDER = [
-    "tripify",
-    "moneymind",
-    "wavely",
-    "bulloneco",
-    "ohima",
-    "portfolio",
-    "ottone",
-    "piccantomane",
-    "sidero",
-    "pelaggi",
-    "trediciTattoo",
-    "unaNotteDiStelle",
-];
-const SORTED = [...projects].sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
-const GROUP_LABEL: Record<ProjectGroup, string> = {
-    universitari: "Universitario",
-    lavori: "Lavoro",
-    dimostrativi: "Dimostrativo",
-};
+const SORTED = SORTED_PROJECTS;
+
+/**
+ * Le card sono link veri alla pagina del progetto (Google li segue, e con Cmd/Ctrl-clic
+ * o il tasto centrale si aprono in una nuova scheda); il clic normale apre la scheda qui.
+ */
+const opensInPlace = (e: React.MouseEvent) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0);
 
 type Filter = "tutti" | ProjectGroup;
 type View = "griglia" | "lista";
@@ -106,10 +93,14 @@ export default function Projects() {
                     <ul ref={gridRef} className="pgrid" key={`g-${filter}`}>
                         {list.map((p, i) => (
                             <li key={p.id} className={`pgrid__item pgrid__item--${i % 6}`} data-reveal>
-                                <button
-                                    type="button"
+                                <a
+                                    href={projectHref(p.id)}
                                     className="pcard"
-                                    onClick={() => setOpenId(p.id)}
+                                    onClick={(e) => {
+                                        if (!opensInPlace(e)) return;
+                                        e.preventDefault();
+                                        setOpenId(p.id);
+                                    }}
                                     onMouseEnter={() => cursorRef.current?.classList.add("is-on")}
                                     onMouseLeave={() => cursorRef.current?.classList.remove("is-on")}
                                     aria-label={`${p.title}: apri i dettagli`}
@@ -124,7 +115,7 @@ export default function Projects() {
                                         <span className="pcard__lead">{p.lead}</span>
                                         <span className="pcard__group mono">{GROUP_LABEL[p.group]}</span>
                                     </span>
-                                </button>
+                                </a>
                             </li>
                         ))}
                     </ul>
@@ -134,10 +125,14 @@ export default function Projects() {
                 <ol className="plist cols" key={`l-${filter}`}>
                     {list.map((p, i) => (
                         <li key={p.id} data-reveal style={{ ["--d" as string]: `${i * 0.03}s` }}>
-                            <button
-                                type="button"
+                            <a
+                                href={projectHref(p.id)}
                                 className="plist__row"
-                                onClick={() => setOpenId(p.id)}
+                                onClick={(e) => {
+                                    if (!opensInPlace(e)) return;
+                                    e.preventDefault();
+                                    setOpenId(p.id);
+                                }}
                                 onMouseEnter={() => setPreview(p)}
                                 onMouseLeave={() => setPreview(null)}
                                 onFocus={() => setPreview(null)}
@@ -147,7 +142,7 @@ export default function Projects() {
                                 <span className="plist__cat muted">{p.category}</span>
                                 <span className="plist__stack muted">{[...p.skills.frontend, ...p.skills.backend].slice(0, 4).join(" · ")}</span>
                                 <span className="plist__group mono">{GROUP_LABEL[p.group]}</span>
-                            </button>
+                            </a>
                         </li>
                     ))}
                 </ol>
@@ -165,7 +160,7 @@ export default function Projects() {
                 index={openIndex}
                 total={list.length}
                 groupLabel={openIndex >= 0 ? GROUP_LABEL[list[openIndex].group] : ""}
-                groupNote={openIndex >= 0 && list[openIndex].group === "dimostrativi" ? PROJECT_GROUPS[2].note : null}
+                groupNote={openIndex >= 0 ? groupNoteOf(list[openIndex]) : null}
                 onClose={() => setOpenId(null)}
                 onStep={(d) => {
                     if (openIndex < 0) return;

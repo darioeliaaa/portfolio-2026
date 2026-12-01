@@ -9,7 +9,7 @@
   --bg-2: #e7e7e7;
   --fg: #141414;
   --fg-2: #5c5c5c;
-  --fg-3: #8d8d8d;
+  --fg-3: #676767; /* 4,6:1 anche su --bg-2 (WCAG AA) */
   --rule: rgba(20, 20, 20, 0.12);
   --rule-strong: rgba(20, 20, 20, 0.28);
   --outline: rgba(20, 20, 20, 0.3);
@@ -45,7 +45,7 @@
   --bg-2: #171717;
   --fg: #ececec;
   --fg-2: #a3a3a3;
-  --fg-3: #707070;
+  --fg-3: #858585; /* 4,7:1 anche su --field (WCAG AA) */
   --rule: rgba(236, 236, 236, 0.11);
   --rule-strong: rgba(236, 236, 236, 0.26);
   --outline: rgba(236, 236, 236, 0.32);

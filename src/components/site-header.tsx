@@ -109,7 +109,9 @@ export default function SiteHeader() {
                     <Link href="/cv" className="paren site-header__cv">
                         CV
                     </Link>
-                    <button type="button" className="paren site-header__theme" onClick={toggleTheme} aria-label="Cambia tema">
+                    <button type="button" className="paren site-header__theme" onClick={toggleTheme}>
+                        {/* il nome letto contiene la parola visibile, così funziona anche "clicca Scuro" a voce */}
+                        <span className="sr-only">Passa al tema </span>
                         {theme === "dark" ? "Chiaro" : "Scuro"}
                     </button>
                     {config.available && (

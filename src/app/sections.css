@@ -617,6 +617,65 @@
     background: var(--bg-2);
 }
 
+.pdialog__content a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--rule-strong);
+}
+.pdialog__content a:hover,
+.pdialog__content a:focus-visible {
+    text-decoration-color: currentColor;
+}
+
+/* ---------------- Pagina del singolo progetto (/progetti/[slug]) ----------------
+   Stesso contenuto della scheda, ma in una pagina: la barra in alto non è sticky
+   (lì sopra c'è già l'header del sito) e in fondo c'è il passaggio al progetto dopo. */
+
+.ppage {
+    position: relative;
+    z-index: 2;
+    padding-top: var(--header-h);
+}
+.ppage__top {
+    position: static;
+    background: none;
+    backdrop-filter: none;
+}
+.ppage__top > .mono {
+    white-space: nowrap;
+}
+@media (max-width: 760px) {
+    /* sul telefono "Tutti i progetti" + Precedente/Successivo occupano già tutta la riga */
+    .ppage__top > .mono {
+        display: none;
+    }
+}
+.ppage__foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding: 8vh var(--side) 12vh;
+    border-top: 1px solid var(--rule);
+}
+.ppage__next {
+    display: grid;
+    gap: 6px;
+}
+.ppage__next-title {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(40px, 6vw, 96px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    transition: opacity 0.3s;
+}
+.ppage__next:hover .ppage__next-title,
+.ppage__next:focus-visible .ppage__next-title {
+    opacity: 0.6;
+}
+
 @media (max-width: 760px) {
     .pdialog__body {
         grid-template-columns: 1fr;
