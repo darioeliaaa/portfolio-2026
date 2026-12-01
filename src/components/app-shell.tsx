@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { initScroll, ScrollTrigger } from "@/lib/scroll";
+import { syncThemeColor } from "@/lib/ui";
 import SiteHeader from "./site-header";
 import SiteFooter from "./site-footer";
 import Toaster from "./toaster";
@@ -13,6 +14,9 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
 
     useEffect(() => initScroll(), []);
+
+    // barre del browser del colore del tema scelto sul sito (vedi syncThemeColor)
+    useEffect(() => syncThemeColor(), [pathname]);
 
     // Comparse allo scroll: ogni elemento con data-reveal entra una volta sola.
     useEffect(() => {

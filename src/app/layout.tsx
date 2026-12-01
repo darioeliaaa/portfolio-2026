@@ -115,7 +115,8 @@ const jsonLd = {
 };
 
 // Prima del primo disegno: tema scelto e classe "js" (attiva le comparse allo scroll).
-const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('tema');if(t==='dark'||t==='light')d.setAttribute('data-theme',t);}catch(e){}})();`;
+// Poi le barre del browser sul telefono prendono il colore del tema del sito, non di quello del telefono.
+const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('tema');if(t==='dark'||t==='light')d.setAttribute('data-theme',t);}catch(e){}var c=d.getAttribute('data-theme')==='dark'?'#0e0e0e':'#f1f1f1';document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=c})});})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
