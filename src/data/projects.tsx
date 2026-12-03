@@ -27,6 +27,163 @@ export type Project = {
 
 export const projects: Project[] = [
     {
+        id: "gotcha",
+        group: "universitari",
+        lead: "Un revisore di codice fatto di agenti AI che segnala un bug solo quando riesce a dimostrarlo con un test.",
+        category: "Tesi di laurea · Code Review Multi-Agente",
+        title: "Gotcha",
+        src: "/assets/projects-screenshots/gotcha/gotcha-wip.webp",
+        // Ancora niente sito né codice pubblico: il repository diventa pubblico a fine tesi.
+        live: "#",
+        skills: {
+            frontend: ["React", "Vite", "Tailwind"],
+            backend: ["Python", "CrewAI", "OpenRouter", "Ollama", "FastAPI", "Docker", "pytest", "Bandit", "Ruff", "GitHub Actions"],
+        },
+        get content() {
+            return (
+                <div>
+                    <p className="pd-lead">
+                        Un revisore di codice fatto di agenti AI che segnala un bug solo quando riesce a dimostrarlo con
+                        un test.
+                    </p>
+                    <p>
+                        <strong>Stato: work in progress.</strong>{" "}Gotcha è il progetto della mia tesi triennale,
+                        avviato a novembre 2026 e ancora in sviluppo. Il codice sarà pubblico a fine tesi; le schermate
+                        arriveranno quando ci sarà la dashboard.
+                    </p>
+                    <p>
+                        È un sistema di agenti AI che revisiona le pull request su GitHub come farebbe un collega:
+                        legge le modifiche, cerca i bug e lascia i commenti sulle righe giuste. La differenza è che
+                        non si fida delle sue impressioni. Prima di segnalare un bug lo deve dimostrare.
+                    </p>
+
+                    <h3>Il problema</h3>
+                    <p>
+                        Gli strumenti AI di revisione più semplici leggono il codice e commentano, ma segnalano spesso
+                        problemi che non esistono. Se su venti commenti quindici sono falsi allarmi, dopo un po&apos;
+                        nessuno li legge più, e anche quelli giusti si perdono. Trovare bug possibili è facile: il
+                        difficile è dimostrare quelli veri.
+                    </p>
+
+                    <h3>L&apos;idea: niente segnalazione senza prova</h3>
+                    <p>
+                        Per ogni bug sospetto un agente scrive un test che dovrebbe fallire se il bug c&apos;è davvero,
+                        e lo esegue in un container Docker isolato, senza accesso alla rete. Se il test fallisce, il
+                        bug è dimostrato e arriva allo sviluppatore insieme alla sua prova: il nome del test, il file,
+                        la riga e l&apos;output. Se il test non fallisce, la segnalazione viene scartata prima di
+                        arrivare a chiunque. Il risultato sono meno commenti, ma ognuno si può verificare in un minuto.
+                    </p>
+                    <p>
+                        Il nome viene da qui: <em>gotcha</em> vuol dire &quot;beccato&quot;, e gli sviluppatori
+                        chiamano <em>gotchas</em> proprio i bug subdoli. Lo slogan è{" "}
+                        <strong>Gotcha. Here&apos;s the proof.</strong>
+                    </p>
+
+                    <h3>Come funziona una revisione</h3>
+                    <ol>
+                        <li><strong>Si apre una pull request</strong>{" "}e parte da sola una GitHub Action, senza bisogno di un server mio. In alternativa la avvio a mano dalla dashboard, incollando il link della PR.</li>
+                        <li><strong>Il Coordinatore</strong>{" "}legge la modifica e prepara un piano: quali specialisti servono, su quali file concentrarsi, quanti sospetti approfondire.</li>
+                        <li><strong>L&apos;Analista e gli specialisti</strong>{" "}cercano bug, casi limite e vulnerabilità, e producono una lista di sospetti.</li>
+                        <li><strong>Il Tester</strong>{" "}scrive un test per ogni sospetto e lo esegue nella sandbox. Se il test non parte per colpa sua, lo corregge e riprova.</li>
+                        <li><strong>Il Giudice</strong>{" "}guarda le prove e decide: bug dimostrato, scartato, oppure prova insufficiente, e in quel caso rimanda indietro il sospetto.</li>
+                        <li><strong>Il Correttore</strong>{" "}decide se il bug è abbastanza piccolo da proporre una correzione.</li>
+                        <li><strong>Il Redattore</strong>{" "}scrive i commenti in italiano sulla PR, ognuno con la sua prova, e un riassunto delle decisioni prese.</li>
+                    </ol>
+
+                    <h3>I nove agenti</h3>
+                    <p>
+                        Sei di loro prendono decisioni autonome che cambiano il percorso della revisione. I primi
+                        quattro sono il nucleo e li costruisco per primi.
+                    </p>
+                    <ul>
+                        <li><strong>Coordinatore:</strong>{" "}decide quali specialisti attivare e dove concentrarsi. Il suo piano sceglie la strada che prende tutta la revisione.</li>
+                        <li><strong>Analista:</strong>{" "}sceglie da solo quali file e funzioni aprire, quando ha abbastanza contesto e cosa segnalare.</li>
+                        <li><strong>Tester:</strong>{" "}scrive ed esegue i test in sandbox, li corregge se sono sbagliati e stabilisce se il bug è dimostrato, non riproducibile o non testabile.</li>
+                        <li><strong>Giudice:</strong>{" "}tiene, scarta o rimanda indietro ogni segnalazione, ne decide la gravità e se chiedere modifiche alla PR.</li>
+                        <li><strong>Sicurezza:</strong>{" "}usa Bandit e distingue le vulnerabilità vere dai falsi allarmi; per quelle dubbie chiede una prova al Tester.</li>
+                        <li><strong>Correttore:</strong>{" "}decide se un bug è abbastanza piccolo da correggerlo, e scrive il motivo in tutti e due i casi.</li>
+                        <li><strong>Qualità:</strong>{" "}leggibilità, duplicazioni e complessità, filtrando gli avvisi di Ruff che contano davvero.</li>
+                        <li><strong>Redattore:</strong>{" "}raggruppa e scrive i commenti sulla PR, in italiano e con la prova accanto.</li>
+                        <li><strong>Documentazione:</strong>{" "}controlla che commenti e README siano ancora allineati al codice.</li>
+                    </ul>
+
+                    <h3>Agenti che decidono davvero</h3>
+                    <p>
+                        Una catena di prompt in fila non è un sistema di agenti. Il mio criterio è questo: un agente
+                        fa una scelta vera quando il suo risultato cambia cosa succede dopo, cioè che strada prende il
+                        sistema, che strumento usa o se ripetere un passaggio. In CrewAI lo ottengo così:
+                    </p>
+                    <ul>
+                        <li><strong>Scelta degli strumenti:</strong>{" "}ogni agente ragiona, agisce e osserva il risultato, e decide da solo cosa chiamare e quando fermarsi.</li>
+                        <li><strong>Decisioni che guidano il flusso:</strong>{" "}il piano del Coordinatore e il verdetto del Giudice escono come dati strutturati (Pydantic), e un router del Flow sceglie il ramo da seguire.</li>
+                        <li><strong>Cicli:</strong>{" "}il Giudice può rimandare indietro un sospetto, il Tester può riprovare un test.</li>
+                        <li><strong>Delega:</strong>{" "}un agente può chiedere aiuto a un altro, per esempio Sicurezza che chiede una prova al Tester.</li>
+                    </ul>
+                    <p>
+                        Perché l&apos;autonomia non giri all&apos;infinito, nel codice restano solo dei limiti fissi:
+                        giri massimi per ciclo, tentativi per ogni test e chiamate al modello per revisione.
+                    </p>
+
+                    <h3>Correzioni, solo per i bug piccoli</h3>
+                    <p>
+                        Quando un bug è piccolo, Gotcha propone anche la correzione. &quot;Piccolo&quot; vuol dire che
+                        sta in poche righe di una sola funzione e non cambia come la funzione viene usata dal resto del
+                        codice. Lo decide l&apos;agente, ma due condizioni le controlla il codice rilanciando i test in
+                        sandbox: il test che dimostrava il bug ora deve passare, e tutti i test già esistenti devono
+                        continuare a passare. Se una delle due fallisce, la correzione non esce, anche se l&apos;agente
+                        era convinto.
+                    </p>
+                    <p>
+                        La correzione non viene mai applicata da sola: compare sulla PR come{" "}
+                        <em>suggested change</em> di GitHub, e chi ha scritto il codice la accetta con un clic oppure
+                        la ignora.
+                    </p>
+
+                    <h3>Il registro delle decisioni</h3>
+                    <p>
+                        Ogni scelta autonoma degli agenti viene registrata con il suo motivo, anche quando decidono di
+                        non fare niente: il piano del Coordinatore, i sospetti scartati, i verdetti del Giudice, le
+                        correzioni proposte e quelle rinunciate (&quot;tocca tre file&quot;, &quot;con la correzione
+                        falliscono due test&quot;). Lo scrive il codice del Flow, non un agente, così non può essere
+                        dimenticato. Sulla PR ne arriva un riassunto, nella dashboard c&apos;è per intero.
+                    </p>
+
+                    <h3>Architettura</h3>
+                    <ul>
+                        <li><strong>Un solo motore di revisione</strong>{" "}(un Flow di CrewAI con i suoi agenti), usato in due modi: in automatico dentro la GitHub Action a ogni PR, e a mano dalla dashboard.</li>
+                        <li><strong>Sandbox Docker</strong>{" "}senza rete, con limiti di tempo e memoria, perché il Tester esegue codice che non è mio. Lo stesso container gira sul Mac e su GitHub Actions.</li>
+                        <li><strong>Un modello per agente:</strong>{" "}ogni agente può usare un servizio diverso (OpenRouter, Groq, Gemini, Mistral) per distribuire i limiti dei piani gratuiti, scelto da un unico file di configurazione. Per sviluppare uso Ollama in locale, con un modello da 8 miliardi di parametri.</li>
+                        <li><strong>Backend FastAPI</strong>{" "}e <strong>dashboard React</strong>{" "}con storico delle revisioni, revisione in diretta, statistiche (compresi i commenti accettati o rifiutati dagli sviluppatori) e avvio manuale.</li>
+                        <li><strong>Tutto gratuito:</strong>{" "}modelli con piani free o locali, GitHub Actions, SQLite. Si avvia con un solo comando grazie a Docker Compose.</li>
+                    </ul>
+
+                    <h3>A che punto sono</h3>
+                    <p>
+                        Ho preparato l&apos;ambiente e costruito i primi agenti per capire come si comportano. Il primo
+                        esperimento ha confermato il punto di partenza: ho fatto valutare lo stesso testo a tre versioni
+                        di un agente controllore, tre volte ciascuna, cambiando solo le istruzioni. Cambiare il
+                        carattere dell&apos;agente da &quot;critico&quot; a &quot;entusiasta&quot; non sposta il
+                        giudizio; dargli criteri precisi lo abbassa di poco, e il modello non li applica in modo
+                        coerente. Un controllore fatto solo di istruzioni non è affidabile. Per questo in Gotcha il
+                        controllo passa dai test, che danno una risposta verificabile.
+                    </p>
+                    <p>
+                        Il prossimo traguardo è una prima demo con tre agenti (Analista, Tester e Giudice) che lavorano
+                        su un file Python con un bug messo da me. Poi arrivano la sandbox Docker, gli altri agenti uno
+                        alla volta, la GitHub Action e la dashboard.
+                    </p>
+
+                    <h3>Limiti dichiarati</h3>
+                    <p>
+                        Gotcha usa modelli linguistici con piani gratuiti, che possono conservare i dati inviati: per
+                        questo lo provo solo su codice di esempio o già pubblico, mai su codice privato. Per ora è
+                        pensato per progetti Python.
+                    </p>
+                </div>
+            );
+        },
+    },
+    {
         id: "apebee",
         group: "lavori",
         lead: "Negozio online di Beyblade X e carte collezionabili importati dal Giappone, che il cliente gestisce da un foglio Google.",
@@ -771,6 +928,7 @@ export const projects: Project[] = [
 
 /** Ordine in cui compaiono i progetti, sulla home e nelle pagine dei singoli progetti. */
 const ORDER = [
+    "gotcha",
     "apebee",
     "tripify",
     "moneymind",

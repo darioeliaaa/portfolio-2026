@@ -52,7 +52,7 @@ export function Gallery({ id, title, priority = false }: { id: string; title: st
         <div className="gallery">
             <div className="gallery__bar">
                 <p className="mono">
-                    {shots.length} schermate · {view === "desktop" ? "desktop" : "telefono"}
+                    {shots.length} {shots.length === 1 ? "schermata" : "schermate"} · {view === "desktop" ? "desktop" : "telefono"}
                 </p>
                 <div className="gallery__tools">
                     {views.length > 1 &&

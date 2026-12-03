@@ -1698,5 +1698,21 @@ export const galleries: Record<string, Gallery> = {
                 }
             ]
         }
+    },
+    "gotcha": {
+        "kind": "app",
+        "title": "Gotcha",
+        "views": {
+            "desktop": [
+                {
+                    "label": "Work in progress",
+                    "w": 1600,
+                    "h": 1000,
+                    "rail": "/assets/gallery/gotcha/01-work-in-progress-1280.webp",
+                    "railW": 1280,
+                    "full": "/assets/gallery/gotcha/01-work-in-progress-1600.webp"
+                }
+            ]
+        }
     }
 };
