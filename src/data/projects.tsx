@@ -27,6 +27,56 @@ export type Project = {
 
 export const projects: Project[] = [
     {
+        id: "apebee",
+        group: "lavori",
+        lead: "Negozio online di Beyblade X e carte collezionabili importati dal Giappone, che il cliente gestisce da un foglio Google.",
+        category: "E-Commerce",
+        title: "ApeBee Store",
+        src: "/assets/projects-screenshots/apebee/apebee.webp",
+        live: "https://www.apebeestore.com",
+        github: "https://github.com/darioeliaaa/APEBEESTORE-sito",
+        skills: {
+            frontend: ["Next.js", "React", "TypeScript", "Vercel"],
+            backend: ["Google Sheets API", "Google Apps Script", "Google Drive"],
+        },
+        get content() {
+            return (
+                <div>
+                    <p className="pd-lead">
+                        Negozio online di Beyblade X e carte collezionabili importati dal Giappone, che il cliente
+                        gestisce da un foglio Google.
+                    </p>
+                    <p>
+                        Ho realizzato l&apos;e-commerce di ApeBee Store, un negozio che importa Beyblade X Takara Tomy e
+                        giochi di carte dal Giappone. Il punto di partenza era semplice: chi gestisce il negozio non
+                        doveva imparare un pannello nuovo. Per questo tutto parte da un foglio Google: prodotti, prezzi,
+                        foto, preordini, banner e recensioni si cambiano lì e il sito si aggiorna da solo.
+                    </p>
+
+                    <h3>Cosa fa il sito</h3>
+                    <ul>
+                        <li><strong>Catalogo:</strong>{" "}prodotti divisi per linea, con filtri, ordinamento, ricerca e una scheda per ogni prodotto.</li>
+                        <li><strong>Ordini:</strong>{" "}carrello e ordine con consegna in Italia, in Europa, nel resto del mondo o a mano. L&apos;ordine arriva nel foglio, il cliente riceve un&apos;email con il link al riepilogo e la conversazione continua su WhatsApp.</li>
+                        <li><strong>Preordini:</strong>{" "}pagina dedicata con data d&apos;uscita, per le novità ancora da uscire.</li>
+                        <li><strong>Riscatti:</strong>{" "}i codici premio dell&apos;app si riscattano direttamente nell&apos;ordine.</li>
+                        <li><strong>Recensioni:</strong>{" "}i clienti lasciano la recensione con una foto. La foto viene rimpicciolita nel browser e salvata su Google Drive, e la recensione compare solo dopo l&apos;approvazione.</li>
+                        <li><strong>Due lingue:</strong>{" "}italiano e inglese, con gli indirizzi tradotti (<code>/catalogo</code> → <code>/en/catalogue</code>).</li>
+                        <li><strong>Tema chiaro e scuro.</strong></li>
+                    </ul>
+
+                    <h3>Architettura e stack</h3>
+                    <ul>
+                        <li><strong>Frontend:</strong>{" "}Next.js (App Router) con pagine generate in anticipo e aggiornate ogni 5 minuti, così il sito è veloce ma mostra sempre i dati del foglio. Online su Vercel con dominio personalizzato.</li>
+                        <li><strong>Dati:</strong>{" "}il catalogo si legge dal foglio Google con un account di servizio in sola lettura. Una pagina di controllo protetta segnala le righe scritte male prima che finiscano sul sito.</li>
+                        <li><strong>Ordini e recensioni:</strong>{" "}passano da un&apos;API del sito che controlla i dati e blocca i bot, poi arrivano a uno script Google Apps Script che li scrive nel foglio e manda le email.</li>
+                        <li><strong>SEO:</strong>{" "}dati strutturati per prodotti, negozio e FAQ, sitemap con le due lingue, hreflang e anteprime per i social.</li>
+                        <li><strong>Test:</strong>{" "}prove automatiche su ordini, recensioni e indirizzi, più un controllo di tutte le pagine su telefono e computer prima di ogni pubblicazione.</li>
+                    </ul>
+                </div>
+            );
+        },
+    },
+    {
         id: "ohima",
         group: "lavori",
         lead: "Piattaforma web full-stack per la pizzeria \"Ohima che pizza\".",
@@ -721,6 +771,7 @@ export const projects: Project[] = [
 
 /** Ordine in cui compaiono i progetti, sulla home e nelle pagine dei singoli progetti. */
 const ORDER = [
+    "apebee",
     "tripify",
     "moneymind",
     "wavely",

@@ -1587,5 +1587,116 @@ export const galleries: Record<string, Gallery> = {
                 }
             ]
         }
+    },
+    "apebee": {
+        "kind": "web",
+        "host": "www.apebeestore.com",
+        "views": {
+            "desktop": [
+                {
+                    "label": "Home",
+                    "path": "/",
+                    "w": 1280,
+                    "h": 800,
+                    "rail": "/assets/gallery/apebee/01-home-4ede72ff-1280.webp",
+                    "railW": 1280,
+                    "full": "/assets/gallery/apebee/01-home-4ede72ff-1280.webp"
+                },
+                {
+                    "label": "In evidenza",
+                    "path": "/",
+                    "w": 1280,
+                    "h": 800,
+                    "rail": "/assets/gallery/apebee/02-in-evidenza-2afdb1be-1280.webp",
+                    "railW": 1280,
+                    "full": "/assets/gallery/apebee/02-in-evidenza-2afdb1be-1280.webp"
+                },
+                {
+                    "label": "Catalogo Beyblade X",
+                    "path": "/catalogo/beyblade-x",
+                    "w": 1280,
+                    "h": 800,
+                    "rail": "/assets/gallery/apebee/03-catalogo-8dc58a46-1280.webp",
+                    "railW": 1280,
+                    "full": "/assets/gallery/apebee/03-catalogo-8dc58a46-1280.webp"
+                },
+                {
+                    "label": "Scheda prodotto",
+                    "w": 1280,
+                    "h": 800,
+                    "rail": "/assets/gallery/apebee/04-prodotto-b5238425-1280.webp",
+                    "railW": 1280,
+                    "full": "/assets/gallery/apebee/04-prodotto-b5238425-1280.webp"
+                },
+                {
+                    "label": "Il tuo ordine",
+                    "path": "/ordine",
+                    "w": 1280,
+                    "h": 800,
+                    "rail": "/assets/gallery/apebee/05-ordine-905c1bf6-1280.webp",
+                    "railW": 1280,
+                    "full": "/assets/gallery/apebee/05-ordine-905c1bf6-1280.webp"
+                },
+                {
+                    "label": "Versione inglese, tema scuro",
+                    "path": "/en",
+                    "w": 1280,
+                    "h": 800,
+                    "rail": "/assets/gallery/apebee/06-inglese-tema-scuro-af3e10b8-1280.webp",
+                    "railW": 1280,
+                    "full": "/assets/gallery/apebee/06-inglese-tema-scuro-af3e10b8-1280.webp"
+                }
+            ],
+            "mobile": [
+                {
+                    "label": "Home",
+                    "w": 640,
+                    "h": 1385,
+                    "rail": "/assets/gallery/apebee/m-01-home-cc4052b2-640.webp",
+                    "railW": 640,
+                    "full": "/assets/gallery/apebee/m-01-home-cc4052b2-640.webp"
+                },
+                {
+                    "label": "In evidenza",
+                    "w": 640,
+                    "h": 1385,
+                    "rail": "/assets/gallery/apebee/m-02-in-evidenza-65b01770-640.webp",
+                    "railW": 640,
+                    "full": "/assets/gallery/apebee/m-02-in-evidenza-65b01770-640.webp"
+                },
+                {
+                    "label": "Catalogo Beyblade X",
+                    "w": 640,
+                    "h": 1385,
+                    "rail": "/assets/gallery/apebee/m-03-catalogo-46d9dd6a-640.webp",
+                    "railW": 640,
+                    "full": "/assets/gallery/apebee/m-03-catalogo-46d9dd6a-640.webp"
+                },
+                {
+                    "label": "Scheda prodotto",
+                    "w": 640,
+                    "h": 1385,
+                    "rail": "/assets/gallery/apebee/m-04-prodotto-3625f07c-640.webp",
+                    "railW": 640,
+                    "full": "/assets/gallery/apebee/m-04-prodotto-3625f07c-640.webp"
+                },
+                {
+                    "label": "Il tuo ordine",
+                    "w": 640,
+                    "h": 1385,
+                    "rail": "/assets/gallery/apebee/m-05-ordine-1ca52450-640.webp",
+                    "railW": 640,
+                    "full": "/assets/gallery/apebee/m-05-ordine-1ca52450-640.webp"
+                },
+                {
+                    "label": "Versione inglese, tema scuro",
+                    "w": 640,
+                    "h": 1385,
+                    "rail": "/assets/gallery/apebee/m-06-inglese-tema-scuro-a18c6df1-640.webp",
+                    "railW": 640,
+                    "full": "/assets/gallery/apebee/m-06-inglese-tema-scuro-a18c6df1-640.webp"
+                }
+            ]
+        }
     }
 };
