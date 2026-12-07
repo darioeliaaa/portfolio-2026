@@ -897,10 +897,6 @@
     height: 180vh;
     margin-top: -1px;
 }
-/* sopra a Chi sono, che arriva sotto il cerchio mentre si restringe */
-.circle-reveal--out {
-    z-index: 3;
-}
 .circle-reveal--in {
     height: 170vh;
     margin-bottom: -1px;
@@ -925,8 +921,8 @@
 
 /* ---------------- Chi sono ---------------- */
 
+/* Chi sono arriva dopo il cerchio, non sotto: il pallino sale nel suo spazio vuoto, come prima dei Progetti */
 .about {
-    margin-top: -100vh;
     padding-bottom: 14vh;
 }
 .about__hero {
@@ -1172,9 +1168,6 @@
 }
 
 @media (max-width: 760px) {
-    .about {
-        margin-top: -90vh;
-    }
     .about__intro {
         margin-top: 4vh;
         gap: 40px;
