@@ -3,12 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { config } from "@/data/config";
-import { lockScroll, prefersReducedMotion, scrollToId, ScrollTrigger } from "@/lib/scroll";
+import { lockScroll, prefersReducedMotion, scrollToId } from "@/lib/scroll";
 import { getTheme } from "@/lib/ui";
 import type { Workstation } from "@/three/workstation";
 import HeroLogo from "./hero-logo";
 
-const BLURB = config.description.short;
+/** Quanto dura il giro del MacBook col Konami code, in secondi. */
+const QUACK_SECONDS = 1.4;
 
 const SOCIAL = [
     { href: config.social.github, label: "GitHub" },
@@ -62,19 +63,15 @@ function RoleTyper() {
 
 export default function Stage() {
     const stageRef = useRef<HTMLElement>(null);
-    const stickyRef = useRef<HTMLDivElement>(null);
+    const frameRef = useRef<HTMLDivElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
-    const fadeRef = useRef<HTMLDivElement>(null);
-    const blurbRef = useRef<HTMLParagraphElement>(null);
     const slotRef = useRef<HTMLDivElement>(null);
-    const objRef = useRef<HTMLSpanElement>(null);
 
     useEffect(() => {
         const stage = stageRef.current!;
-        const sticky = stickyRef.current!;
+        const frame = frameRef.current!;
         const canvas = canvasRef.current!;
         const root = document.documentElement;
-        const words = Array.from(blurbRef.current!.querySelectorAll<HTMLElement>(".w"));
         const mobile = window.matchMedia("(max-width: 760px)").matches;
         const reduced = prefersReducedMotion();
         let seen = false;
@@ -89,21 +86,11 @@ export default function Stage() {
 
         let ws: Workstation | null = null;
         let disposed = false;
-        let progress = 0;
-        let introRunning = playIntro;
-        let visible = true;
         let introDone = !playIntro;
-
-        const updateLoop = () => {
-            if (!ws) return;
-            if (visible && (introRunning || progress >= 0.1)) ws.start();
-            else ws.stop();
-        };
 
         const finishIntro = () => {
             if (introDone) return;
             introDone = true;
-            introRunning = false;
             stage.classList.remove("is-dark");
             root.classList.remove("is-intro");
             lockScroll(false);
@@ -111,20 +98,6 @@ export default function Stage() {
                 sessionStorage.setItem("intro-vista", "1");
             } catch {}
             ws?.setIntro(1);
-            updateLoop();
-            scheduleWarmUp();
-        };
-
-        // a intro finita, nei momenti liberi: prepara tutti gli oggetti prima che lo scroll li chiami
-        let warmed = false;
-        const scheduleWarmUp = () => {
-            if (warmed || !ws) return;
-            warmed = true;
-            const run = () => {
-                if (!disposed) ws?.warmUp().catch(() => undefined);
-            };
-            if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(run, { timeout: 1500 });
-            else setTimeout(run, 300); // Safari
         };
 
         if (playIntro) {
@@ -136,35 +109,13 @@ export default function Stage() {
         // se la scena non arriva in tempo, il sito non resta al buio
         const safety = window.setTimeout(finishIntro, 6500);
 
-        // scroll → costruzione della postazione e frase finale
-        const st = ScrollTrigger.create({
-            trigger: stage,
-            start: "top top",
-            end: "bottom bottom",
-            onUpdate: (self) => {
-                progress = self.progress;
-                ws?.setProgress(progress);
-                const fade = Math.min(1, Math.max(0, (progress - 0.62) / 0.2));
-                if (fadeRef.current) fadeRef.current.style.opacity = String(fade);
-                // l'etichetta del modello compare quando la prima schermata se n'è andata
-                if (objRef.current) objRef.current.style.opacity = String(Math.min(1, Math.max(0, (progress - 0.12) / 0.06)));
-                if (blurbRef.current) blurbRef.current.style.opacity = String(Math.min(1, Math.max(0, (progress - 0.72) / 0.08)));
-                const wp = Math.min(1, Math.max(0, (progress - 0.75) / 0.2));
-                words.forEach((w, i) => {
-                    const local = Math.min(1, Math.max(0, wp * words.length - i));
-                    w.style.opacity = String(0.14 + 0.86 * local);
-                });
-                updateLoop();
-            },
-        });
-
         // il riquadro libero della prima schermata, in frazioni della finestra
         const measure = () => {
             const slot = slotRef.current;
             if (!ws || !slot) return;
             const r = slot.getBoundingClientRect();
-            const W = sticky.clientWidth || 1;
-            const H = sticky.clientHeight || 1;
+            const W = frame.clientWidth || 1;
+            const H = frame.clientHeight || 1;
             // come se la pagina fosse in cima, e solo la parte che si vede davvero (schermi molto bassi)
             const top = Math.max(0, r.top - stage.getBoundingClientRect().top);
             const bottom = Math.min(H, r.bottom - stage.getBoundingClientRect().top);
@@ -173,24 +124,22 @@ export default function Stage() {
             ws.setHeroFrame({ cx: (r.left + r.width / 2) / W, cy, w: r.width / W, h: h / H });
         };
         const ro = new ResizeObserver(() => {
-            ws?.setSize(sticky.clientWidth, sticky.clientHeight);
+            ws?.setSize(frame.clientWidth, frame.clientHeight);
             measure();
         });
-        ro.observe(sticky);
+        ro.observe(frame);
         if (slotRef.current) ro.observe(slotRef.current);
         document.fonts?.ready.then(measure);
 
-        const io = new IntersectionObserver(([e]) => {
-            visible = e.isIntersecting;
-            updateLoop();
-        });
-        io.observe(stage);
-
         const onTheme = (e: Event) => ws?.setTheme((e as CustomEvent<"light" | "dark">).detail);
+        // Konami code: il MacBook fa un giro (se l'intro sta ancora girando, ci pensa lei a disegnare)
+        let quackTimer = 0;
         const onQuack = () => {
-            ws?.quack();
-            ws?.start();
-            window.setTimeout(updateLoop, 1400);
+            if (!ws || !introDone) return;
+            ws.quack(QUACK_SECONDS);
+            ws.start();
+            window.clearTimeout(quackTimer);
+            quackTimer = window.setTimeout(() => ws?.stop(), QUACK_SECONDS * 1000);
         };
         window.addEventListener("tema", onTheme);
         window.addEventListener("quack", onQuack);
@@ -212,9 +161,8 @@ export default function Stage() {
                 if (disposed) return;
                 ws = new Workstation(canvas, { fonts, theme: getTheme(), mobile });
                 if (process.env.NODE_ENV !== "production") (window as unknown as { __postazione?: Workstation }).__postazione = ws;
-                ws.setSize(sticky.clientWidth, sticky.clientHeight);
+                ws.setSize(frame.clientWidth, frame.clientHeight);
                 measure();
-                ws.setProgress(progress);
                 stage.classList.add("is-ready");
 
                 if (playIntro && !introDone) {
@@ -251,11 +199,9 @@ export default function Stage() {
                         else requestAnimationFrame(step);
                     };
                     requestAnimationFrame(step);
-                    updateLoop();
                 } else {
                     ws.setIntro(1);
                     finishIntro();
-                    scheduleWarmUp(); // senza intro finishIntro esce subito: va chiamato qui
                 }
             } catch (err) {
                 console.warn("Scena 3D non disponibile:", err);
@@ -266,9 +212,8 @@ export default function Stage() {
         return () => {
             disposed = true;
             window.clearTimeout(safety);
-            st.kill();
+            window.clearTimeout(quackTimer);
             ro.disconnect();
-            io.disconnect();
             window.removeEventListener("tema", onTheme);
             window.removeEventListener("quack", onQuack);
             if (!introDone) {
@@ -286,19 +231,8 @@ export default function Stage() {
 
     return (
         <section id="top" ref={stageRef} className="stage section" aria-label="Presentazione">
-            <div ref={stickyRef} className="stage__sticky">
+            <div ref={frameRef} className="stage__frame">
                 <canvas ref={canvasRef} className="stage__canvas" aria-hidden />
-                <div ref={fadeRef} className="stage__fade" aria-hidden />
-                <p ref={blurbRef} className="stage__blurb">
-                    {BLURB.split(" ").map((w, i) => (
-                        <span key={i} className="w">
-                            {w}{" "}
-                        </span>
-                    ))}
-                </p>
-                <span ref={objRef} className="stage__obj mono" aria-hidden>
-                    macbook-air-m4.obj · midnight
-                </span>
             </div>
 
             <div className="hero">
@@ -342,7 +276,7 @@ export default function Stage() {
                         ))}
                     </div>
                     <span className="hero__scroll mono" aria-hidden>
-                        Scorri · si costruisce la postazione
+                        Scorri · le competenze ↓
                     </span>
                     <span className="hero__where">{config.location}</span>
                 </div>

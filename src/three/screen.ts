@@ -2,77 +2,7 @@ import * as THREE from "three";
 
 export type Fonts = { serif: string; mono: string; sans: string };
 
-/** Il codice che si scrive sullo schermo mentre la postazione prende forma. */
-const CODE: { t: string; c: string }[][] = [
-    [{ t: "// dario.elia — sviluppatore full-stack junior", c: "comment" }],
-    [
-        { t: "const ", c: "kw" },
-        { t: "dario", c: "var" },
-        { t: " = {", c: "p" },
-    ],
-    [
-        { t: "  studia", c: "prop" },
-        { t: ": ", c: "p" },
-        { t: '"Informatica @ Unical"', c: "str" },
-        { t: ",", c: "p" },
-    ],
-    [
-        { t: "  backend", c: "prop" },
-        { t: ": [", c: "p" },
-        { t: '"Java"', c: "str" },
-        { t: ", ", c: "p" },
-        { t: '"Spring Boot"', c: "str" },
-        { t: ", ", c: "p" },
-        { t: '"PostgreSQL"', c: "str" },
-        { t: "],", c: "p" },
-    ],
-    [
-        { t: "  frontend", c: "prop" },
-        { t: ": [", c: "p" },
-        { t: '"Angular"', c: "str" },
-        { t: ", ", c: "p" },
-        { t: '"Next.js"', c: "str" },
-        { t: ", ", c: "p" },
-        { t: '"Three.js"', c: "str" },
-        { t: "],", c: "p" },
-    ],
-    [
-        { t: "  mobile", c: "prop" },
-        { t: ": [", c: "p" },
-        { t: '"Kotlin"', c: "str" },
-        { t: ", ", c: "p" },
-        { t: '"Jetpack Compose"', c: "str" },
-        { t: "],", c: "p" },
-    ],
-    [
-        { t: "  disponibile", c: "prop" },
-        { t: ": ", c: "p" },
-        { t: "true", c: "kw" },
-        { t: ",", c: "p" },
-    ],
-    [{ t: "};", c: "p" }],
-    [],
-    [
-        { t: "deploy", c: "fn" },
-        { t: "(", c: "p" },
-        { t: "dario", c: "var" },
-        { t: ");", c: "p" },
-        { t: " // dal primo pixel al deploy ✓", c: "comment" },
-    ],
-];
-
-const SYNTAX: Record<string, string> = {
-    comment: "#6f7c8f",
-    kw: "#c792ea",
-    var: "#eeffff",
-    prop: "#82aaff",
-    str: "#c3e88d",
-    p: "#c8ced8",
-    fn: "#ffcb6b",
-};
-
-export const CODE_LENGTH = CODE.reduce((n, line) => n + line.reduce((m, s) => m + s.t.length, 0) + 1, 0);
-
+/** Lo schermo del MacBook: sfondo, barra dei menu e "ciao" scritto a mano. */
 export class ScreenTexture {
     readonly texture: THREE.CanvasTexture;
     private readonly ctx: CanvasRenderingContext2D;
@@ -88,25 +18,23 @@ export class ScreenTexture {
         this.texture = new THREE.CanvasTexture(c);
         this.texture.colorSpace = THREE.SRGBColorSpace;
         this.texture.anisotropy = 8;
-        this.draw({ mode: "ciao", reveal: 0, chars: 0, caret: true });
+        this.draw(0);
     }
 
     /** Ridisegna solo se qualcosa è cambiato. */
-    draw(state: { mode: "ciao" | "code"; reveal: number; chars: number; caret: boolean }) {
-        const key = `${state.mode}|${state.mode === "ciao" ? state.reveal.toFixed(3) : state.chars}|${state.caret}`;
+    draw(reveal: number) {
+        const key = reveal.toFixed(3);
         if (key === this.last) return;
         this.last = key;
-        const { ctx, w, h } = this;
+        const { ctx, w } = this;
         this.wallpaper();
-        if (state.mode === "ciao") this.ciao(state.reveal);
-        else this.editor(state.chars, state.caret);
+        this.ciao(reveal);
         this.menuBar();
         // notch della fotocamera
         ctx.fillStyle = "#000";
         roundRect(ctx, w / 2 - 92, -20, 184, 56, 16);
         ctx.fill();
         this.texture.needsUpdate = true;
-        void h;
     }
 
     private wallpaper() {
@@ -168,91 +96,6 @@ export class ScreenTexture {
         ctx.font = `400 26px ${this.fonts.mono}`;
         ctx.textAlign = "center";
         if (reveal > 0.98) ctx.fillText("— dario.elia", w / 2, h * 0.74);
-        ctx.textAlign = "left";
-    }
-
-    private editor(chars: number, caret: boolean) {
-        const { ctx, w, h } = this;
-        const x0 = w * 0.08;
-        const y0 = 84;
-        const ew = w * 0.84;
-        const eh = h - 150;
-        ctx.save();
-        ctx.shadowColor = "rgba(0,0,0,0.45)";
-        ctx.shadowBlur = 40;
-        ctx.shadowOffsetY = 14;
-        ctx.fillStyle = "#1e222a";
-        roundRect(ctx, x0, y0, ew, eh, 18);
-        ctx.fill();
-        ctx.restore();
-        // barra della finestra
-        ctx.fillStyle = "#262b35";
-        roundRect(ctx, x0, y0, ew, 54, 18);
-        ctx.fill();
-        ctx.fillRect(x0, y0 + 30, ew, 24);
-        ["#ff5f57", "#febc2e", "#28c840"].forEach((c, i) => {
-            ctx.fillStyle = c;
-            ctx.beginPath();
-            ctx.arc(x0 + 30 + i * 30, y0 + 27, 9, 0, Math.PI * 2);
-            ctx.fill();
-        });
-        ctx.fillStyle = "#9aa4b5";
-        ctx.font = `400 22px ${this.fonts.mono}`;
-        ctx.textBaseline = "middle";
-        ctx.textAlign = "center";
-        ctx.fillText("dario.ts — portfolio", x0 + ew / 2, y0 + 28);
-        ctx.textAlign = "left";
-
-        // codice
-        const lh = 52;
-        const left = x0 + 96;
-        let y = y0 + 110;
-        let remaining = Math.max(0, chars);
-        let caretX = left;
-        let caretY = y;
-        let caretSet = false;
-        CODE.forEach((line, i) => {
-            ctx.fillStyle = "#4b5263";
-            ctx.font = `400 30px ${this.fonts.mono}`;
-            ctx.textAlign = "right";
-            ctx.fillText(String(i + 1), x0 + 66, y);
-            ctx.textAlign = "left";
-            const lineLen = line.reduce((n, s) => n + s.t.length, 0);
-            let budget = Math.min(lineLen, remaining);
-            let x = left;
-            for (const seg of line) {
-                if (budget <= 0) break;
-                const part = seg.t.slice(0, budget);
-                budget -= part.length;
-                ctx.fillStyle = SYNTAX[seg.c];
-                ctx.font = `${seg.c === "comment" ? "italic " : ""}400 30px ${this.fonts.mono}`;
-                ctx.fillText(part, x, y);
-                x += ctx.measureText(part).width;
-            }
-            if (!caretSet && remaining <= lineLen) {
-                caretX = x;
-                caretY = y;
-                caretSet = true;
-                remaining = 0;
-            } else if (!caretSet) {
-                remaining -= lineLen + 1; // a capo
-                caretX = x;
-                caretY = y;
-            }
-            y += lh;
-        });
-        if (caret) {
-            ctx.fillStyle = "#ffcc66";
-            ctx.fillRect(caretX + 2, caretY - 18, 14, 36);
-        }
-        // barra di stato
-        ctx.fillStyle = "#2b6cb0";
-        ctx.fillRect(x0, y0 + eh - 34, ew, 34);
-        ctx.fillStyle = "#e8f0ff";
-        ctx.font = `400 19px ${this.fonts.mono}`;
-        ctx.fillText("main ✓   TypeScript   UTF-8", x0 + 22, y0 + eh - 17);
-        ctx.textAlign = "right";
-        ctx.fillText(chars >= CODE_LENGTH ? "build riuscita" : "in scrittura…", x0 + ew - 22, y0 + eh - 17);
         ctx.textAlign = "left";
     }
 }

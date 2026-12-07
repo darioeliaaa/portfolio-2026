@@ -178,18 +178,19 @@
    ------------------------------------------------------------------ */
 
 .stage {
-    height: 340vh;
-}
-.stage__sticky {
-    position: sticky;
-    top: 0;
+    position: relative;
     height: 100vh;
     height: 100svh;
+    min-height: 520px;
+}
+.stage__frame {
+    position: absolute;
+    inset: 0;
     overflow: hidden;
     background: var(--bg);
     transition: background-color 1.3s var(--ease-in-out);
 }
-.stage.is-dark .stage__sticky {
+.stage.is-dark .stage__frame {
     background: #000;
 }
 .stage__canvas {
@@ -203,38 +204,6 @@
 .stage.is-ready .stage__canvas {
     opacity: 1;
 }
-.stage__fade {
-    position: absolute;
-    inset: auto 0 0 0;
-    height: 52%;
-    background: linear-gradient(to bottom, transparent, var(--bg) 62%);
-    opacity: 0;
-    pointer-events: none;
-}
-.stage__blurb {
-    opacity: 0;
-    position: absolute;
-    left: calc(var(--side) + var(--col));
-    width: var(--col);
-    bottom: 13vh;
-    margin: 0;
-    font-size: clamp(17px, 1.35vw, 22px);
-    line-height: 1.42;
-    letter-spacing: -0.01em;
-}
-.stage__blurb .w {
-    opacity: 0.14;
-    transition: opacity 0.2s linear;
-}
-.stage__obj {
-    position: absolute;
-    right: calc(var(--side) + 12px);
-    bottom: 22px;
-    color: var(--fg-3);
-    opacity: 0;
-}
-
-
 .hero {
     position: absolute;
     inset: 0 0 auto 0;
@@ -482,9 +451,6 @@
 }
 /* telefono e tablet in verticale: la prima schermata va in colonna, col MacBook al centro */
 @media (max-width: 760px), (max-width: 1080px) and (orientation: portrait) {
-    .stage {
-        height: 300vh;
-    }
     .hero__logo-line {
         font-size: min(19vw, 20vh);
     }
@@ -517,18 +483,6 @@
         margin-bottom: 8px;
     }
     .hero__where {
-        display: none;
-    }
-}
-@media (max-width: 760px) {
-    .stage__blurb {
-        left: var(--side);
-        right: var(--side);
-        width: auto;
-        bottom: 10vh;
-        font-size: 19px;
-    }
-    .stage__obj {
         display: none;
     }
 }

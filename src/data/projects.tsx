@@ -484,7 +484,7 @@ export const projects: Project[] = [
     {
         id: "portfolio",
         group: "lavori",
-        lead: "Il mio biglietto da visita digitale, alla seconda versione: una postazione da programmatore che si costruisce mentre scorri.",
+        lead: "Il mio biglietto da visita digitale, alla seconda versione: si apre con un MacBook in 3D che ti saluta.",
         category: "Portfolio Personale",
         title: "Dario Elia - Portfolio",
         src: "/assets/projects-screenshots/portfolio/v2.jpg",
@@ -503,15 +503,14 @@ export const projects: Project[] = [
                     <p>
                         La seconda versione (ottobre 2026) è rifatta da zero in Next.js e TypeScript, con CSS su
                         misura e un impianto editoriale a colonne. All&apos;apertura un MacBook Air M4 scrive
-                        &quot;ciao&quot; sullo schermo; scorrendo, sotto di lui prende forma una postazione da
-                        programmatore: scrivania, lampada, libri con la bussola, tazza di caffè, quaderno, post-it e
-                        cuffie.
+                        &quot;ciao&quot; sullo schermo e si sistema al centro della prima schermata; scorrendo si
+                        arriva subito alle competenze.
                     </p>
 
                     <h3>Cosa c&apos;è dentro</h3>
                     <ul>
-                        <li><strong>Scena 3D generata da codice:</strong> il MacBook, la scrivania e ogni oggetto sono costruiti con le primitive di Three.js, nessun modello scaricato. Sullo schermo il codice si scrive mentre la postazione si completa.</li>
-                        <li><strong>Scroll guidato:</strong> GSAP ScrollTrigger e Lenis; la scena smette di disegnare quando non è visibile.</li>
+                        <li><strong>Scena 3D generata da codice:</strong>{" "}il MacBook è costruito con le primitive di Three.js, tasto per tasto, nessun modello scaricato. Dopo l&apos;intro la scena è ferma e si ridisegna solo quando serve.</li>
+                        <li><strong>Scroll fluido:</strong>{" "}GSAP ScrollTrigger e Lenis per le animazioni delle sezioni.</li>
                         <li><strong>Progetti in tre gruppi:</strong> universitari, lavori e dimostrativi, ognuno con la galleria delle schermate.</li>
                         <li><strong>Il resto:</strong> form contatti con validazione sul server, tema chiaro e scuro, pagina CV, sitemap, dati strutturati e immagini di anteprima generate.</li>
                     </ul>

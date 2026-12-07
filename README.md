@@ -1,8 +1,8 @@
 # darioelia.it — versione 2
 
-Il portfolio di Dario Elia, seconda versione: impianto editoriale a colonne, un MacBook Air M4
-(Midnight) modellato in Three.js che all'apertura scrive "ciao" e, scorrendo, si ritrova su una
-postazione da programmatore che si costruisce oggetto dopo oggetto.
+Il portfolio di Dario Elia, seconda versione: impianto editoriale a colonne e un MacBook Air M4
+(Midnight) modellato in Three.js che all'apertura scrive "ciao" e si sistema al centro della prima
+schermata.
 
 ## Avvio in locale
 
@@ -23,7 +23,7 @@ npm run build      # build di produzione
 | Gallerie delle schermate | `src/data/galleries.ts` + `public/assets/gallery/` |
 | Listino | `src/data/pricing-plans.ts` |
 | Curriculum (pagina /cv) | `src/app/cv/cv-data.ts` + `public/Dario_Elia_CV.pdf` |
-| Scena 3D (MacBook, scrivania, oggetti) | `src/three/` |
+| Scena 3D (il MacBook della prima schermata) | `src/three/` |
 | Stile | `src/app/base.css`, `site.css`, `sections.css` |
 
 **Foto in "Chi sono":** è `public/assets/dario.jpg` (bianco e nero, senza dati GPS), indicata in
