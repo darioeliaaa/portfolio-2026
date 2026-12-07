@@ -6,7 +6,7 @@ import { ScrollTrigger } from "@/lib/scroll";
 /**
  * Il cerchio nero tra una sezione e l'altra.
  * "in": un punto che si allarga fino a coprire tutto (entrata nei Progetti).
- * "out": lo stesso movimento al contrario, fino a sparire (uscita verso Chi sono).
+ * "out": lo stesso movimento al contrario: si stringe a un punto che poi sale via con la pagina (uscita verso Chi sono).
  */
 export default function CircleReveal({ mode }: { mode: "in" | "out" }) {
     const wrap = useRef<HTMLDivElement>(null);
@@ -20,10 +20,11 @@ export default function CircleReveal({ mode }: { mode: "in" | "out" }) {
         // così si restringe senza lasciare vedere il bordo dritto della sezione nera.
         const scale = (p: number) =>
             mode === "out"
-                ? // grande quanto lo schermo all'inizio, un punto verso la fine, poi niente
-                  p < 0.75
-                    ? 1 - (p / 0.75) * 0.97
-                    : 0.03 - ((p - 0.75) / 0.2) * 0.03
+                ? // grande quanto lo schermo all'inizio, poi un punto che sale e se ne va con la pagina,
+                  // come quello che arriva dal basso prima dei Progetti
+                  p < 0.9
+                    ? 1 - (p / 0.9) * 0.97
+                    : 0.03
                 : // compare un punto, poi si allarga fino a coprire tutto prima che arrivi la sezione nera
                   p < 0.3
                   ? 0
