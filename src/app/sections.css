@@ -894,8 +894,12 @@
 .circle-reveal {
     position: relative;
     z-index: 2;
-    height: 140vh;
+    height: 180vh;
     margin-top: -1px;
+}
+/* sopra a Chi sono, che arriva sotto il cerchio mentre si restringe */
+.circle-reveal--out {
+    z-index: 3;
 }
 .circle-reveal--in {
     height: 170vh;
@@ -922,7 +926,7 @@
 /* ---------------- Chi sono ---------------- */
 
 .about {
-    margin-top: -60vh;
+    margin-top: -100vh;
     padding-bottom: 14vh;
 }
 .about__hero {
@@ -1005,10 +1009,6 @@
     font-size: 17px;
     line-height: 1.6;
     color: var(--fg-2);
-    text-indent: calc(var(--col) * 0.3);
-}
-.about__p + .about__p {
-    text-indent: 0;
 }
 .about__cv {
     display: inline-block;
@@ -1173,7 +1173,7 @@
 
 @media (max-width: 760px) {
     .about {
-        margin-top: -50vh;
+        margin-top: -90vh;
     }
     .about__intro {
         margin-top: 4vh;
@@ -1190,9 +1190,6 @@
         grid-column: 1;
         padding-left: 2px;
         padding-right: 2px;
-    }
-    .about__p {
-        text-indent: 0;
     }
     .about__stats {
         grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -16,22 +16,27 @@ export default function CircleReveal({ mode }: { mode: "in" | "out" }) {
         const set = (s: number) => {
             if (dot.current) dot.current.style.transform = `translate(-50%, -50%) scale(${Math.max(0, s)})`;
         };
+        // "out" parte solo quando i Progetti sono usciti del tutto e il cerchio copre lo schermo:
+        // così si restringe senza lasciare vedere il bordo dritto della sezione nera.
+        const scale = (p: number) =>
+            mode === "out"
+                ? // grande quanto lo schermo all'inizio, un punto verso la fine, poi niente
+                  p < 0.75
+                    ? 1 - (p / 0.75) * 0.97
+                    : 0.03 - ((p - 0.75) / 0.2) * 0.03
+                : // compare un punto, poi si allarga fino a coprire tutto prima che arrivi la sezione nera
+                  p < 0.3
+                  ? 0
+                  : p < 0.45
+                    ? ((p - 0.3) / 0.15) * 0.03
+                    : 0.03 + Math.pow((p - 0.45) / 0.5, 1.6) * 0.97;
         const st = ScrollTrigger.create({
             trigger: wrap.current,
-            start: "top bottom",
-            end: mode === "in" ? "bottom bottom" : "bottom top",
-            onUpdate: (self) => {
-                const p = self.progress;
-                if (mode === "out") {
-                    // grande quanto lo schermo all'inizio, un punto a metà, poi niente
-                    set(p < 0.55 ? 1 - (p / 0.55) * 0.97 : 0.03 - ((p - 0.55) / 0.2) * 0.03);
-                } else {
-                    // compare un punto, poi si allarga fino a coprire tutto prima che arrivi la sezione nera
-                    set(p < 0.3 ? 0 : p < 0.45 ? ((p - 0.3) / 0.15) * 0.03 : 0.03 + Math.pow((p - 0.45) / 0.5, 1.6) * 0.97);
-                }
-            },
+            start: mode === "in" ? "top bottom" : "top top",
+            end: "bottom bottom",
+            onUpdate: (self) => set(scale(self.progress)),
             onRefresh: (self) => {
-                if (mode === "in" && self.progress >= 0.95) set(1);
+                if (mode === "out" || self.progress >= 0.95) set(scale(self.progress));
             },
         });
         return () => st.kill();

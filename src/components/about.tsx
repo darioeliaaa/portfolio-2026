@@ -91,7 +91,7 @@ export default function About() {
                     </figure>
                     <div className="about__text" data-reveal style={{ ["--d" as string]: "0.1s" }}>
                         <p className="about__kicker mono">Dietro al codice</p>
-                        <p className="about__lede">Uno studente di Informatica che tratta ogni progetto come se fosse il proprio.</p>
+                        <p className="about__lede">Scrivo codice come se il progetto fosse mio, anche quando non lo è.</p>
                         {BIO.map((p, i) => (
                             <p key={i} className="about__p">
                                 {p}
