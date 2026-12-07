@@ -1450,90 +1450,90 @@ export const galleries: Record<string, Gallery> = {
                     "path": "/",
                     "w": 2880,
                     "h": 1800,
-                    "rail": "/assets/gallery/portfolio/01-hero-f72b3ebe-1280.webp",
+                    "rail": "/assets/gallery/portfolio/01-home-8b8b35fb-1280.webp",
                     "railW": 1280,
-                    "full": "/assets/gallery/portfolio/01-hero-f72b3ebe-2880.webp"
+                    "full": "/assets/gallery/portfolio/01-home-8b8b35fb-2880.webp"
                 },
                 {
-                    "label": "Chi sono",
-                    "path": "/#about",
-                    "w": 2880,
-                    "h": 1800,
-                    "rail": "/assets/gallery/portfolio/02-chi-sono-3e943e52-1280.webp",
-                    "railW": 1280,
-                    "full": "/assets/gallery/portfolio/02-chi-sono-3e943e52-2880.webp"
-                },
-                {
-                    "label": "Stack tecnologico in 3D",
+                    "label": "Competenze",
                     "path": "/#skills",
                     "w": 2880,
                     "h": 1800,
-                    "rail": "/assets/gallery/portfolio/03-competenze-ad9eed4c-1280.webp",
+                    "rail": "/assets/gallery/portfolio/02-competenze-16103b89-1280.webp",
                     "railW": 1280,
-                    "full": "/assets/gallery/portfolio/03-competenze-ad9eed4c-2880.webp"
-                },
-                {
-                    "label": "Formazione ed esperienza",
-                    "path": "/#experience",
-                    "w": 2880,
-                    "h": 1800,
-                    "rail": "/assets/gallery/portfolio/04-esperienza-182ee9b2-1280.webp",
-                    "railW": 1280,
-                    "full": "/assets/gallery/portfolio/04-esperienza-182ee9b2-2880.webp"
+                    "full": "/assets/gallery/portfolio/02-competenze-16103b89-2880.webp"
                 },
                 {
                     "label": "Progetti",
-                    "path": "/#projects",
+                    "path": "/#progetti",
                     "w": 2880,
                     "h": 1800,
-                    "rail": "/assets/gallery/portfolio/05-progetti-c01574da-1280.webp",
+                    "rail": "/assets/gallery/portfolio/03-progetti-725fec31-1280.webp",
                     "railW": 1280,
-                    "full": "/assets/gallery/portfolio/05-progetti-c01574da-2880.webp"
+                    "full": "/assets/gallery/portfolio/03-progetti-725fec31-2880.webp"
                 },
                 {
-                    "label": "Scheda progetto con galleria",
-                    "path": "/#projects",
+                    "label": "Scheda progetto",
+                    "path": "/#progetti",
                     "w": 2880,
                     "h": 1800,
-                    "rail": "/assets/gallery/portfolio/06-scheda-progetto-074b4d0d-1280.webp",
+                    "rail": "/assets/gallery/portfolio/04-scheda-progetto-32a07210-1280.webp",
                     "railW": 1280,
-                    "full": "/assets/gallery/portfolio/06-scheda-progetto-074b4d0d-2880.webp"
+                    "full": "/assets/gallery/portfolio/04-scheda-progetto-32a07210-2880.webp"
                 },
                 {
-                    "label": "Progetti dimostrativi",
-                    "path": "/#demo",
+                    "label": "Pagina del progetto",
+                    "path": "/progetti/apebee",
                     "w": 2880,
                     "h": 1800,
-                    "rail": "/assets/gallery/portfolio/07-demo-049ae80d-1280.webp",
+                    "rail": "/assets/gallery/portfolio/05-pagina-progetto-ea8d43f1-1280.webp",
                     "railW": 1280,
-                    "full": "/assets/gallery/portfolio/07-demo-049ae80d-2880.webp"
+                    "full": "/assets/gallery/portfolio/05-pagina-progetto-ea8d43f1-2880.webp"
+                },
+                {
+                    "label": "Chi sono",
+                    "path": "/#chi-sono",
+                    "w": 2880,
+                    "h": 1800,
+                    "rail": "/assets/gallery/portfolio/06-chi-sono-52159c76-1280.webp",
+                    "railW": 1280,
+                    "full": "/assets/gallery/portfolio/06-chi-sono-52159c76-2880.webp"
                 },
                 {
                     "label": "Servizi e prezzi",
                     "path": "/#tariffe",
                     "w": 2880,
                     "h": 1800,
-                    "rail": "/assets/gallery/portfolio/08-tariffe-87b74229-1280.webp",
+                    "rail": "/assets/gallery/portfolio/07-tariffe-73d3a6cd-1280.webp",
                     "railW": 1280,
-                    "full": "/assets/gallery/portfolio/08-tariffe-87b74229-2880.webp"
+                    "full": "/assets/gallery/portfolio/07-tariffe-73d3a6cd-2880.webp"
                 },
                 {
                     "label": "Contatti",
-                    "path": "/#contact",
+                    "path": "/#contatti",
                     "w": 2880,
                     "h": 1800,
-                    "rail": "/assets/gallery/portfolio/09-contatti-40110e6c-1280.webp",
+                    "rail": "/assets/gallery/portfolio/08-contatti-40cbc3bf-1280.webp",
                     "railW": 1280,
-                    "full": "/assets/gallery/portfolio/09-contatti-40110e6c-2880.webp"
+                    "full": "/assets/gallery/portfolio/08-contatti-40cbc3bf-2880.webp"
                 },
                 {
                     "label": "Curriculum",
                     "path": "/cv",
                     "w": 2880,
                     "h": 1800,
-                    "rail": "/assets/gallery/portfolio/10-cv-781d3181-1280.webp",
+                    "rail": "/assets/gallery/portfolio/09-cv-0a12fa59-1280.webp",
                     "railW": 1280,
-                    "full": "/assets/gallery/portfolio/10-cv-781d3181-2880.webp"
+                    "full": "/assets/gallery/portfolio/09-cv-0a12fa59-2880.webp"
+                },
+                {
+                    "label": "Tema scuro",
+                    "path": "/",
+                    "w": 2880,
+                    "h": 1800,
+                    "rail": "/assets/gallery/portfolio/10-tema-scuro-8921ddfd-1280.webp",
+                    "railW": 1280,
+                    "full": "/assets/gallery/portfolio/10-tema-scuro-8921ddfd-2880.webp"
                 }
             ],
             "mobile": [
@@ -1541,49 +1541,49 @@ export const galleries: Record<string, Gallery> = {
                     "label": "Home",
                     "w": 1170,
                     "h": 2532,
-                    "rail": "/assets/gallery/portfolio/m-01-hero-102199ba-640.webp",
+                    "rail": "/assets/gallery/portfolio/m-01-home-8c08669c-640.webp",
                     "railW": 640,
-                    "full": "/assets/gallery/portfolio/m-01-hero-102199ba-1170.webp"
+                    "full": "/assets/gallery/portfolio/m-01-home-8c08669c-1170.webp"
                 },
                 {
-                    "label": "Chi sono",
+                    "label": "Competenze",
                     "w": 1170,
                     "h": 2532,
-                    "rail": "/assets/gallery/portfolio/m-02-chi-sono-5aa5be80-640.webp",
+                    "rail": "/assets/gallery/portfolio/m-02-competenze-000d6c67-640.webp",
                     "railW": 640,
-                    "full": "/assets/gallery/portfolio/m-02-chi-sono-5aa5be80-1170.webp"
+                    "full": "/assets/gallery/portfolio/m-02-competenze-000d6c67-1170.webp"
                 },
                 {
                     "label": "Progetti",
                     "w": 1170,
                     "h": 2532,
-                    "rail": "/assets/gallery/portfolio/m-03-progetti-cbe5d359-640.webp",
+                    "rail": "/assets/gallery/portfolio/m-03-progetti-b7b6322e-640.webp",
                     "railW": 640,
-                    "full": "/assets/gallery/portfolio/m-03-progetti-cbe5d359-1170.webp"
+                    "full": "/assets/gallery/portfolio/m-03-progetti-b7b6322e-1170.webp"
                 },
                 {
                     "label": "Scheda progetto",
                     "w": 1170,
                     "h": 2532,
-                    "rail": "/assets/gallery/portfolio/m-04-scheda-progetto-c4923e88-640.webp",
+                    "rail": "/assets/gallery/portfolio/m-04-scheda-progetto-f176f59b-640.webp",
                     "railW": 640,
-                    "full": "/assets/gallery/portfolio/m-04-scheda-progetto-c4923e88-1170.webp"
+                    "full": "/assets/gallery/portfolio/m-04-scheda-progetto-f176f59b-1170.webp"
                 },
                 {
                     "label": "Servizi e prezzi",
                     "w": 1170,
                     "h": 2532,
-                    "rail": "/assets/gallery/portfolio/m-05-tariffe-2f47d609-640.webp",
+                    "rail": "/assets/gallery/portfolio/m-05-tariffe-10ed6e1e-640.webp",
                     "railW": 640,
-                    "full": "/assets/gallery/portfolio/m-05-tariffe-2f47d609-1170.webp"
+                    "full": "/assets/gallery/portfolio/m-05-tariffe-10ed6e1e-1170.webp"
                 },
                 {
                     "label": "Contatti",
                     "w": 1170,
                     "h": 2532,
-                    "rail": "/assets/gallery/portfolio/m-06-contatti-81106a4b-640.webp",
+                    "rail": "/assets/gallery/portfolio/m-06-contatti-c60478cd-640.webp",
                     "railW": 640,
-                    "full": "/assets/gallery/portfolio/m-06-contatti-81106a4b-1170.webp"
+                    "full": "/assets/gallery/portfolio/m-06-contatti-c60478cd-1170.webp"
                 }
             ]
         }

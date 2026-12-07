@@ -487,7 +487,7 @@ export const projects: Project[] = [
         lead: "Il mio biglietto da visita digitale, alla seconda versione: si apre con un MacBook in 3D che ti saluta.",
         category: "Portfolio Personale",
         title: "Dario Elia - Portfolio",
-        src: "/assets/projects-screenshots/portfolio/v2.jpg",
+        src: "/assets/projects-screenshots/portfolio/v2-home.webp",
         live: "https://www.darioelia.it",
         github: "https://github.com/darioeliaaa/portfolio-2026",
         skills: {
@@ -525,8 +525,8 @@ export const projects: Project[] = [
                         Partiva dal template open source di Naresh Khatri, che ho riscritto e personalizzato: sezioni,
                         gallerie, form contatti, CV e SEO. La tastiera 3D era una scena Spline: l&apos;ho riscritta
                         da zero in Three.js, con 37 tasti generati da codice, uno per ogni tecnologia che uso o che ho
-                        studiato. Le schermate della galleria qui sopra sono di quella versione, e il suo codice è
-                        ancora su{" "}
+                        studiato. Le schermate della galleria qui sopra sono della versione attuale; il codice della
+                        prima è ancora su{" "}
                         <a href="https://github.com/darioeliaaa/Dario-portfolio" target="_blank" rel="noopener noreferrer">
                             GitHub
                         </a>
