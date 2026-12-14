@@ -4,22 +4,19 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { projectHref, type Project } from "@/data/projects";
 import { lockScroll } from "@/lib/scroll";
+import { useT } from "@/lib/i18n";
 import ProjectDetail from "./project-detail";
 
 export default function ProjectDialog({
     project,
     index,
     total,
-    groupLabel,
-    groupNote,
     onClose,
     onStep,
 }: {
     project: Project | null;
     index: number;
     total: number;
-    groupLabel: string;
-    groupNote: string | null;
     onClose: () => void;
     onStep: (d: number) => void;
 }) {
@@ -29,6 +26,7 @@ export default function ProjectDialog({
     const returnFocus = useRef<HTMLElement | null>(null);
     // il pannello vive nel body: dentro la sezione Progetti finirebbe sotto l'header
     const [mounted, setMounted] = useState(false);
+    const t = useT();
     useEffect(() => setMounted(true), []);
 
     useEffect(() => {
@@ -80,25 +78,23 @@ export default function ProjectDialog({
                     <>
                         <div className="pdialog__top">
                             <button ref={closeRef} type="button" className="paren" onClick={onClose}>
-                                Chiudi
+                                {t("Chiudi", "Close")}
                             </button>
                             <span className="mono">
                                 {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
                             </span>
                             <span className="pdialog__steps">
                                 <button type="button" className="paren" onClick={() => onStep(-1)}>
-                                    Precedente
+                                    {t("Precedente", "Previous")}
                                 </button>
                                 <button type="button" className="paren" onClick={() => onStep(1)}>
-                                    Successivo
+                                    {t("Successivo", "Next")}
                                 </button>
                             </span>
                         </div>
 
                         <ProjectDetail
                             project={project}
-                            groupLabel={groupLabel}
-                            groupNote={groupNote}
                             titleAs="h3"
                             titleId="pdialog-title"
                             pageHref={projectHref(project.id)}

@@ -17,11 +17,20 @@ const config = {
         "Java · Spring Boot · Angular",
         "Kotlin · App Android native",
     ],
+    rolesEn: [
+        "Junior Full-Stack Developer",
+        "Computer Science student @ Unical",
+        "Creative Frontend & Web 3D",
+        "Java · Spring Boot · Angular",
+        "Kotlin · Native Android apps",
+    ],
     /** Frase breve sotto i ruoli, nella hero. */
     tagline:
         "Costruisco interfacce fuori dagli schemi e backend che reggono il peso. Dal primo pixel al deploy.",
+    taglineEn: "I build interfaces that break the mould and backends that carry the weight. From the first pixel to deploy.",
     description: {
         long: "Ciao, sono Dario. Ho 23 anni e sono uno sviluppatore con il pallino per le interfacce fuori dagli schemi. Studio Informatica all'Università della Calabria (Unical) e costruisco applicazioni intere, dal database all'interfaccia: Java e Spring Boot per il backend, Angular e Next.js per il web, Kotlin per le app Android, fino alla sperimentazione con il web 3D. Mi piace trasformare concetti complessi in codice elegante ed esperienze digitali immersive.",
+        longEn: "Hi, I'm Dario. I'm 23 and a developer with a soft spot for interfaces that break the mould. I study Computer Science at the University of Calabria (Unical) and build whole applications, from the database to the interface: Java and Spring Boot for the backend, Angular and Next.js for the web, Kotlin for Android apps, all the way to experiments with 3D on the web. I like turning complex ideas into elegant code and immersive digital experiences.",
         short:
             "Sviluppatore full-stack junior e studente di Informatica all'Unical. Java, Spring Boot, Angular e Kotlin: backend, web e app Android, con una passione per le interfacce creative.",
         /**
@@ -61,9 +70,11 @@ const config = {
     ],
     author: "Dario Elia",
     location: "Calabria, Italia",
+    locationEn: "Calabria, Italy",
     /** Mostrato come badge "disponibile" nella hero. Metti a false quando sei pieno. */
     available: true,
     availabilityLabel: "Disponibile per nuovi progetti",
+    availabilityLabelEn: "Available for new projects",
     /** ⚠️ Inserisci qui la tua email pubblica per attivarne la visualizzazione. */
     email: "",
     /**

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { galleries, type GalleryShot, type GalleryView } from "@/data/galleries";
+import { useT } from "@/lib/i18n";
 
 /**
  * Le schermate desktop hanno anche una versione da 640 px (stesso nome, "-640" al posto di "-1280"):
@@ -19,6 +20,7 @@ export function Gallery({ id, title, priority = false }: { id: string; title: st
     const [view, setView] = useState<GalleryView>(views[0] ?? "desktop");
     const [zoom, setZoom] = useState<number | null>(null);
     const railRef = useRef<HTMLDivElement>(null);
+    const t = useT();
 
     useEffect(() => {
         setView(views[0] ?? "desktop");
@@ -52,24 +54,24 @@ export function Gallery({ id, title, priority = false }: { id: string; title: st
         <div className="gallery">
             <div className="gallery__bar">
                 <p className="mono">
-                    {shots.length} {shots.length === 1 ? "schermata" : "schermate"} · {view === "desktop" ? "desktop" : "telefono"}
+                    {shots.length} {shots.length === 1 ? t("schermata", "screen") : t("schermate", "screens")} · {view === "desktop" ? "desktop" : t("telefono", "phone")}
                 </p>
                 <div className="gallery__tools">
                     {views.length > 1 &&
                         views.map((v) => (
                             <button key={v} type="button" onClick={() => setView(v)} className={view === v ? "paren" : "muted"} aria-pressed={view === v}>
-                                {v === "desktop" ? "Desktop" : "Telefono"}
+                                {v === "desktop" ? "Desktop" : t("Telefono", "Phone")}
                             </button>
                         ))}
-                    <button type="button" onClick={() => scrollBy(-1)} aria-label="Schermate precedenti">
+                    <button type="button" onClick={() => scrollBy(-1)} aria-label={t("Schermate precedenti", "Previous screens")}>
                         ←
                     </button>
-                    <button type="button" onClick={() => scrollBy(1)} aria-label="Schermate successive">
+                    <button type="button" onClick={() => scrollBy(1)} aria-label={t("Schermate successive", "Next screens")}>
                         →
                     </button>
                 </div>
             </div>
-            <div className={"gallery__rail gallery__rail--" + view} ref={railRef} tabIndex={0} role="region" aria-label="Schermate del progetto">
+            <div className={"gallery__rail gallery__rail--" + view} ref={railRef} tabIndex={0} role="region" aria-label={t("Schermate del progetto", "Project screens")}>
                 {shots.map((s: GalleryShot, i) => (
                     <figure key={s.full} className="shot">
                         <button type="button" className={"shot__frame shot__frame--" + (view === "mobile" ? "phone" : g.kind)} onClick={() => setZoom(i)}>
@@ -108,16 +110,16 @@ export function Gallery({ id, title, priority = false }: { id: string; title: st
                     <img src={shots[zoom].full} alt={shots[zoom].label} onClick={(e) => e.stopPropagation()} />
                     <div className="lightbox__bar" onClick={(e) => e.stopPropagation()}>
                         <button type="button" onClick={() => setZoom((z) => (z! - 1 + shots.length) % shots.length)}>
-                            ← Precedente
+                            ← {t("Precedente", "Previous")}
                         </button>
                         <span>
                             {zoom + 1} / {shots.length} · {shots[zoom].label}
                         </span>
                         <button type="button" onClick={() => setZoom((z) => (z! + 1) % shots.length)}>
-                            Successiva →
+                            {t("Successiva", "Next")} →
                         </button>
                         <button type="button" className="paren" onClick={() => setZoom(null)}>
-                            Chiudi
+                            {t("Chiudi", "Close")}
                         </button>
                     </div>
                 </div>

@@ -114,9 +114,10 @@ const jsonLd = {
     ],
 };
 
-// Prima del primo disegno: tema scelto e classe "js" (attiva le comparse allo scroll).
+// Prima del primo disegno: tema e lingua scelti e classe "js" (attiva le comparse allo scroll).
+// Se la lingua è l'inglese, dopo 2,5 secondi la pagina si mostra comunque, anche se React non è partito.
 // Poi le barre del browser sul telefono prendono il colore del tema del sito, non di quello del telefono.
-const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('tema');if(t==='dark'||t==='light')d.setAttribute('data-theme',t);}catch(e){}var c=d.getAttribute('data-theme')==='dark'?'#0e0e0e':'#f1f1f1';document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=c})});})();`;
+const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('tema');if(t==='dark'||t==='light')d.setAttribute('data-theme',t);if(localStorage.getItem('lingua')==='en'){d.setAttribute('data-lang','en');d.lang='en';setTimeout(function(){d.classList.add('lang-ready')},2500);}}catch(e){}var c=d.getAttribute('data-theme')==='dark'?'#0e0e0e':'#f1f1f1';document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=c})});})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (

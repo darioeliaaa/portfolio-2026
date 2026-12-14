@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { GROUP_LABEL, PROJECT_GROUPS, SORTED_PROJECTS, groupNoteOf, projectHref, type Project, type ProjectGroup } from "@/data/projects";
+import { SORTED_PROJECTS, groupLabelOf, groupsOf, localizeProject, projectHref, type Project, type ProjectGroup } from "@/data/projects";
+import { useLang, useT } from "@/lib/i18n";
 import { ScrollTrigger } from "@/lib/scroll";
 import SectionTitle from "./section-title";
 import ProjectDialog from "./project-dialog";
 import CarouselCount from "./carousel-count";
 
-const SORTED = SORTED_PROJECTS;
 
 /**
  * Le card sono link veri alla pagina del progetto (Google li segue, e con Cmd/Ctrl-clic
@@ -26,9 +26,13 @@ export default function Projects() {
     const cursorRef = useRef<HTMLDivElement>(null);
     const previewRef = useRef<HTMLDivElement>(null);
     const gridRef = useRef<HTMLUListElement>(null);
+    const { lang } = useLang();
+    const t = useT();
+    const groups = groupsOf(lang);
+    const SORTED = useMemo(() => SORTED_PROJECTS.map((p) => localizeProject(p, lang)), [lang]);
 
-    const list = useMemo(() => (filter === "tutti" ? SORTED : SORTED.filter((p) => p.group === filter)), [filter]);
-    const note = filter === "tutti" ? null : PROJECT_GROUPS.find((g) => g.id === filter)?.note;
+    const list = useMemo(() => (filter === "tutti" ? SORTED : SORTED.filter((p) => p.group === filter)), [filter, SORTED]);
+    const note = filter === "tutti" ? null : groups.find((g) => g.id === filter)?.note;
 
     // dopo un cambio di filtro o di vista le altezze cambiano
     useEffect(() => {
@@ -40,7 +44,9 @@ export default function Projects() {
     const onMove = (e: React.MouseEvent) => {
         const x = e.clientX;
         const y = e.clientY;
-        if (cursorRef.current) cursorRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        // "translate" e non "transform": lo scale con cui la pallina compare scalerebbe anche lo spostamento,
+        // e la farebbe partire dall'angolo in alto a sinistra
+        if (cursorRef.current) cursorRef.current.style.translate = `${x}px ${y}px`;
         if (previewRef.current) previewRef.current.style.transform = `translate3d(${x + 24}px, ${y - 90}px, 0)`;
     };
 
@@ -48,14 +54,14 @@ export default function Projects() {
 
     return (
         <section id="progetti" className="section projects inv" aria-labelledby="progetti-title" onMouseMove={onMove}>
-            <SectionTitle id="progetti-title" outline="Selezionati" solid="Progetti" />
+            <SectionTitle id="progetti-title" outline={t("Selezionati", "Selected")} solid={t("Progetti", "Work")} />
 
             <div className="projects__bar cols" data-reveal>
-                <div className="projects__filter" role="group" aria-label="Filtra i progetti">
-                    <span className="muted">Filtro:</span>
-                    {(["tutti", ...PROJECT_GROUPS.map((g) => g.id)] as Filter[]).map((f) => {
+                <div className="projects__filter" role="group" aria-label={t("Filtra i progetti", "Filter projects")}>
+                    <span className="muted">{t("Filtro:", "Filter:")}</span>
+                    {(["tutti", ...groups.map((g) => g.id)] as Filter[]).map((f) => {
                         const count = f === "tutti" ? SORTED.length : SORTED.filter((p) => p.group === f).length;
-                        const label = f === "tutti" ? "Tutti" : PROJECT_GROUPS.find((g) => g.id === f)!.label;
+                        const label = f === "tutti" ? t("Tutti", "All") : groups.find((g) => g.id === f)!.label;
                         return (
                             <button
                                 key={f}
@@ -70,12 +76,17 @@ export default function Projects() {
                         );
                     })}
                 </div>
-                <p className="projects__sub muted">Cose che ho progettato, sviluppato e messo online. Clicca su un progetto per i dettagli.</p>
-                <div className="projects__view" role="group" aria-label="Vista">
-                    <span className="muted">Vista:</span>
+                <p className="projects__sub muted">
+                    {t(
+                        "Cose che ho progettato, sviluppato e messo online. Clicca su un progetto per i dettagli.",
+                        "Things I designed, built and put online. Click a project for the details.",
+                    )}
+                </p>
+                <div className="projects__view" role="group" aria-label={t("Vista", "View")}>
+                    <span className="muted">{t("Vista:", "View:")}</span>
                     {(["griglia", "lista"] as View[]).map((v) => (
                         <button key={v} type="button" onClick={() => setView(v)} className={"projects__chip" + (view === v ? " is-on" : "")} aria-pressed={view === v}>
-                            <span className={view === v ? "paren" : undefined}>{v === "griglia" ? "Griglia" : "Lista"}</span>
+                            <span className={view === v ? "paren" : undefined}>{v === "griglia" ? t("Griglia", "Grid") : t("Lista", "List")}</span>
                         </button>
                     ))}
                 </div>
@@ -83,7 +94,7 @@ export default function Projects() {
 
             {note && (
                 <p className="projects__note cols" key={filter}>
-                    <span className="mono">{PROJECT_GROUPS.find((g) => g.id === filter)!.label}</span>
+                    <span className="mono">{groups.find((g) => g.id === filter)!.label}</span>
                     <span>{note}</span>
                 </p>
             )}
@@ -101,9 +112,13 @@ export default function Projects() {
                                         e.preventDefault();
                                         setOpenId(p.id);
                                     }}
-                                    onMouseEnter={() => cursorRef.current?.classList.add("is-on")}
+                                    onMouseEnter={(e) => {
+                                        // la pallina nasce sotto il puntatore, non dove era rimasta l'ultima volta
+                                        onMove(e);
+                                        cursorRef.current?.classList.add("is-on");
+                                    }}
                                     onMouseLeave={() => cursorRef.current?.classList.remove("is-on")}
-                                    aria-label={`${p.title}: apri i dettagli`}
+                                    aria-label={t(`${p.title}: apri i dettagli`, `${p.title}: open the details`)}
                                 >
                                     <span className="pcard__media">
                                         <img src={p.src} alt="" loading="lazy" decoding="async" />
@@ -113,7 +128,7 @@ export default function Projects() {
                                             {p.title} <span className="pcard__cat">({p.category})</span>
                                         </span>
                                         <span className="pcard__lead">{p.lead}</span>
-                                        <span className="pcard__group mono">{GROUP_LABEL[p.group]}</span>
+                                        <span className="pcard__group mono">{groupLabelOf(p, lang)}</span>
                                     </span>
                                 </a>
                             </li>
@@ -141,7 +156,7 @@ export default function Projects() {
                                 <span className="plist__title">{p.title}</span>
                                 <span className="plist__cat muted">{p.category}</span>
                                 <span className="plist__stack muted">{[...p.skills.frontend, ...p.skills.backend].slice(0, 4).join(" · ")}</span>
-                                <span className="plist__group mono">{GROUP_LABEL[p.group]}</span>
+                                <span className="plist__group mono">{groupLabelOf(p, lang)}</span>
                             </a>
                         </li>
                     ))}
@@ -149,7 +164,7 @@ export default function Projects() {
             )}
 
             <div ref={cursorRef} className="pcursor" aria-hidden>
-                Apri
+                {t("Apri", "Open")}
             </div>
             <div ref={previewRef} className={"ppreview" + (preview ? " is-on" : "")} aria-hidden>
                 {preview && <img src={preview.src} alt="" />}
@@ -159,8 +174,6 @@ export default function Projects() {
                 project={openIndex >= 0 ? list[openIndex] : null}
                 index={openIndex}
                 total={list.length}
-                groupLabel={openIndex >= 0 ? GROUP_LABEL[list[openIndex].group] : ""}
-                groupNote={openIndex >= 0 ? groupNoteOf(list[openIndex]) : null}
                 onClose={() => setOpenId(null)}
                 onStep={(d) => {
                     if (openIndex < 0) return;

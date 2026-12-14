@@ -13,14 +13,14 @@ export type SkillCategory =
     | "database"
     | "strumenti";
 
-export const SKILL_CATEGORIES: Record<SkillCategory, { label: string; color: string }> = {
-    linguaggi: { label: "Linguaggi", color: "#EE8F0A" },
-    backend: { label: "Backend", color: "#22A559" },
-    frontend: { label: "Frontend", color: "#3B82F6" },
-    mobile: { label: "Mobile", color: "#A855F7" },
-    desktop: { label: "Desktop", color: "#E5484D" },
-    database: { label: "Database", color: "#06A9C9" },
-    strumenti: { label: "Strumenti e deploy", color: "#4F6078" },
+export const SKILL_CATEGORIES: Record<SkillCategory, { label: string; en: string; color: string }> = {
+    linguaggi: { label: "Linguaggi", en: "Languages", color: "#EE8F0A" },
+    backend: { label: "Backend", en: "Backend", color: "#22A559" },
+    frontend: { label: "Frontend", en: "Frontend", color: "#3B82F6" },
+    mobile: { label: "Mobile", en: "Mobile", color: "#A855F7" },
+    desktop: { label: "Desktop", en: "Desktop", color: "#E5484D" },
+    database: { label: "Database", en: "Databases", color: "#06A9C9" },
+    strumenti: { label: "Strumenti e deploy", en: "Tools and deploy", color: "#4F6078" },
 };
 
 /** Il valore (stringa) è l'identificativo stabile di un tasto nella scena 3D. */

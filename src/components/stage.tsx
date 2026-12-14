@@ -7,6 +7,7 @@ import { lockScroll, prefersReducedMotion, scrollToId } from "@/lib/scroll";
 import { getTheme } from "@/lib/ui";
 import type { Workstation } from "@/three/workstation";
 import HeroLogo from "./hero-logo";
+import { useLang, useT } from "@/lib/i18n";
 
 /** Quanto dura il giro del MacBook col Konami code, in secondi. */
 const QUACK_SECONDS = 1.4;
@@ -19,27 +20,30 @@ const SOCIAL = [
 
 /** Ruoli che si scrivono uno dopo l'altro, come in un terminale. */
 function RoleTyper() {
-    const [text, setText] = useState(config.roles[0]);
+    const { lang } = useLang();
+    const roles = lang === "en" ? config.rolesEn : config.roles;
+    const [text, setText] = useState(roles[0]);
     useEffect(() => {
+        setText(roles[0]);
         if (prefersReducedMotion()) return;
         let role = 0;
-        let i = config.roles[0].length;
+        let i = roles[0].length;
         let deleting = true;
         let timer = 0;
         const step = () => {
-            const full = config.roles[role];
+            const full = roles[role];
             if (deleting) {
                 i--;
                 if (i <= 0) {
                     deleting = false;
-                    role = (role + 1) % config.roles.length;
+                    role = (role + 1) % roles.length;
                 }
             } else {
                 i++;
             }
-            setText(config.roles[role].slice(0, Math.max(0, i)));
+            setText(roles[role].slice(0, Math.max(0, i)));
             let delay = deleting ? 28 : 55;
-            if (!deleting && i >= config.roles[role].length) {
+            if (!deleting && i >= roles[role].length) {
                 deleting = true;
                 delay = 2400;
             }
@@ -48,11 +52,11 @@ function RoleTyper() {
         };
         timer = window.setTimeout(step, 2600);
         return () => window.clearTimeout(timer);
-    }, []);
+    }, [roles]);
     return (
         <p className="hero__role mono">
             {/* chi usa un lettore di schermo sente tutti i ruoli una volta, non la scrittura lettera per lettera */}
-            <span className="sr-only">{config.roles.join(", ")}</span>
+            <span className="sr-only">{roles.join(", ")}</span>
             <span aria-hidden>
                 <span className="hero__prompt">&gt;</span> {text}
                 <span className="hero__caret" />
@@ -228,37 +232,38 @@ export default function Stage() {
         e.preventDefault();
         scrollToId(id);
     };
+    const t = useT();
 
     return (
-        <section id="top" ref={stageRef} className="stage section" aria-label="Presentazione">
+        <section id="top" ref={stageRef} className="stage section" aria-label={t("Presentazione", "Introduction")}>
             <div ref={frameRef} className="stage__frame">
                 <canvas ref={canvasRef} className="stage__canvas" aria-hidden />
             </div>
 
             <div className="hero">
                 <HeroLogo />
-                <ul className="hero__plus cols" aria-label="Cosa faccio">
+                <ul className="hero__plus cols" aria-label={t("Cosa faccio", "What I do")}>
                     <li style={{ ["--d" as string]: "0.1s" }}>+Full-Stack Developer</li>
-                    <li style={{ ["--d" as string]: "0.18s" }}>+Web &amp; App Mobile</li>
+                    <li style={{ ["--d" as string]: "0.18s" }}>{t("+Web & App Mobile", "+Web & Mobile Apps")}</li>
                     <li style={{ ["--d" as string]: "0.26s" }}>+Backend &amp; Web 3D</li>
                 </ul>
 
                 <div className="hero__main cols">
                     <div className="hero__side hero__side--left">
-                        <p className="hero__hello">Ciao, sono {config.author}.</p>
-                        <p className="hero__study">Studente di Informatica @ Unical</p>
+                        <p className="hero__hello">{t(`Ciao, sono ${config.author}.`, `Hi, I'm ${config.author}.`)}</p>
+                        <p className="hero__study">{t("Studente di Informatica @ Unical", "CS student @ Unical")}</p>
                         <RoleTyper />
                     </div>
                     {/* spazio libero per il MacBook: la scena 3D lo misura e ci mette dentro il portatile */}
                     <div ref={slotRef} className="hero__slot" aria-hidden />
                     <div className="hero__side hero__side--right">
-                        <p className="hero__tagline">{config.tagline}</p>
+                        <p className="hero__tagline">{t(config.tagline, config.taglineEn)}</p>
                         <div className="hero__cta">
                             <a href="#contatti" onClick={go("contatti")} className="btn btn--solid">
-                                Lavoriamo insieme
+                                {t("Lavoriamo insieme", "Let's work together")}
                             </a>
                             <a href="#progetti" onClick={go("progetti")} className="btn">
-                                Guarda i progetti <span aria-hidden>↓</span>
+                                {t("Guarda i progetti", "See the work")} <span aria-hidden>↓</span>
                             </a>
                             <Link href="/cv" className="btn btn--ghost">
                                 CV
@@ -276,9 +281,9 @@ export default function Stage() {
                         ))}
                     </div>
                     <span className="hero__scroll mono" aria-hidden>
-                        Scorri · le competenze ↓
+                        {t("Scorri · le competenze ↓", "Scroll · the skills ↓")}
                     </span>
-                    <span className="hero__where">{config.location}</span>
+                    <span className="hero__where">{t(config.location, config.locationEn)}</span>
                 </div>
             </div>
         </section>

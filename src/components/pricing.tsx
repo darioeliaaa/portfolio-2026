@@ -6,11 +6,17 @@ import CarouselCount from "./carousel-count";
 import { scrollToId } from "@/lib/scroll";
 import { prefillContact } from "@/lib/ui";
 import SectionTitle from "./section-title";
+import { useLang, useT } from "@/lib/i18n";
 
-const MAINTENANCE = ["Rinnovo dominio", "Frontend (Vercel)", "Backend (Render)*", "Database (Neon)*"];
+const MAINTENANCE = {
+    it: ["Rinnovo dominio", "Frontend (Vercel)", "Backend (Render)*", "Database (Neon)*"],
+    en: ["Domain renewal", "Frontend (Vercel)", "Backend (Render)*", "Database (Neon)*"],
+};
 
 export default function Pricing() {
     const plansRef = useRef<HTMLOListElement>(null);
+    const { lang } = useLang();
+    const t = useT();
     const ask = (plan: string) => {
         prefillContact(plan);
         scrollToId("contatti");
@@ -18,12 +24,14 @@ export default function Pricing() {
 
     return (
         <section id="tariffe" className="section pricing" aria-labelledby="tariffe-title">
-            <SectionTitle id="tariffe-title" outline="Tariffe" solid="Servizi e prezzi" />
+            <SectionTitle id="tariffe-title" outline={t("Tariffe", "Pricing")} solid={t("Servizi e prezzi", "Services and prices")} />
             <div className="cols pricing__intro" data-reveal>
-                <p className="label">Listino</p>
+                <p className="label">{t("Listino", "Price list")}</p>
                 <p className="pricing__lead">
-                    Prezzi di partenza trasparenti. Ogni preventivo finale dipende da funzionalità, contenuti e tempi — ne
-                    parliamo insieme, senza sorprese.
+                    {t(
+                        "Prezzi di partenza trasparenti. Ogni preventivo finale dipende da funzionalità, contenuti e tempi — ne parliamo insieme, senza sorprese.",
+                        "Transparent starting prices. Every final quote depends on features, content and timing — we talk it through together, no surprises.",
+                    )}
                 </p>
             </div>
 
@@ -32,23 +40,23 @@ export default function Pricing() {
                     <li key={p.name} className="plan cols" data-reveal>
                         <div className="plan__name">
                             <span className="mono muted">{String(i + 1).padStart(2, "0")}</span>
-                            <h3>{p.name}</h3>
-                            {p.isPopular && <span className="plan__tag mono">Più richiesto</span>}
+                            <h3>{t(p.name, p.en.name)}</h3>
+                            {p.isPopular && <span className="plan__tag mono">{t("Più richiesto", "Most popular")}</span>}
                         </div>
                         <div className="plan__what">
-                            <p>{p.description}</p>
+                            <p>{t(p.description, p.en.description)}</p>
                             <ul>
-                                {p.features.map((f) => (
+                                {t(p.features, p.en.features).map((f) => (
                                     <li key={f}>{f}</li>
                                 ))}
                             </ul>
                         </div>
                         <div className="plan__price">
                             <p>
-                                <span className="muted">da</span> <strong>{p.price}</strong>
+                                <span className="muted">{t("da", "from")}</span> <strong>{p.price}</strong>
                             </p>
                             <button type="button" className="paren link-u" onClick={() => ask(p.name)}>
-                                Richiedi un preventivo
+                                {t("Richiedi un preventivo", "Ask for a quote")}
                             </button>
                         </div>
                     </li>
@@ -58,34 +66,37 @@ export default function Pricing() {
 
             <div className="care cols" data-reveal>
                 <div className="care__name">
-                    <span className="mono muted">Opzionale</span>
-                    <h3>Manutenzione &amp; Hosting</h3>
+                    <span className="mono muted">{t("Opzionale", "Optional")}</span>
+                    <h3>{t("Manutenzione & Hosting", "Maintenance & Hosting")}</h3>
                 </div>
                 <div className="care__what">
                     <p>
-                        Sei libero di gestire l&apos;infrastruttura del tuo sito in totale autonomia. Se invece non vuoi
-                        preoccuparti di rinnovi, server e configurazioni, me ne occupo interamente io: il pacchetto copre
-                        tutte le spese di mantenimento.
+                        {t(
+                            "Sei libero di gestire l'infrastruttura del tuo sito in totale autonomia. Se invece non vuoi preoccuparti di rinnovi, server e configurazioni, me ne occupo interamente io: il pacchetto copre tutte le spese di mantenimento.",
+                            "You're free to run your site's infrastructure entirely on your own. If you'd rather not deal with renewals, servers and configuration, I take care of all of it: the package covers every running cost.",
+                        )}
                     </p>
                     <ul>
-                        {MAINTENANCE.map((m) => (
+                        {MAINTENANCE[lang].map((m) => (
                             <li key={m}>{m}</li>
                         ))}
                     </ul>
                     <p className="care__foot muted">
-                        *Backend e Database sono inclusi e configurati solo per i progetti che ne richiedono l&apos;utilizzo
-                        (es. E-Commerce o Web App).
+                        {t(
+                            "*Backend e Database sono inclusi e configurati solo per i progetti che ne richiedono l'utilizzo (es. E-Commerce o Web App).",
+                            "*Backend and database are included and set up only for projects that need them (e.g. e-commerce or web apps).",
+                        )}
                     </p>
                 </div>
                 <div className="plan__price">
-                    <p className="mono muted">Tutto incluso</p>
+                    <p className="mono muted">{t("Tutto incluso", "All included")}</p>
                     <p>
                         <strong>50€</strong>
-                        <span className="muted">/mese</span>
+                        <span className="muted">{t("/mese", "/month")}</span>
                     </p>
-                    <p className="muted care__nohidden">Nessun costo nascosto</p>
+                    <p className="muted care__nohidden">{t("Nessun costo nascosto", "No hidden costs")}</p>
                     <button type="button" className="paren link-u" onClick={() => ask("Manutenzione & Hosting")}>
-                        Parliamone
+                        {t("Parliamone", "Let's talk")}
                     </button>
                 </div>
             </div>

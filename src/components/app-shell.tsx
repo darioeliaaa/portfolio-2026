@@ -8,6 +8,7 @@ import SiteHeader from "./site-header";
 import SiteFooter from "./site-footer";
 import Toaster from "./toaster";
 import EasterEggs from "./easter-eggs";
+import { LangProvider } from "@/lib/i18n";
 
 /** Guscio comune a tutte le pagine: scroll morbido, griglia, header, footer, comparse. */
 export default function AppShell({ children }: { children: React.ReactNode }) {
@@ -53,7 +54,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     }, [pathname]);
 
     return (
-        <>
+        <LangProvider>
             <div className="grid-lines" aria-hidden>
                 <i />
                 <i />
@@ -65,6 +66,6 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             <SiteFooter />
             <Toaster />
             <EasterEggs />
-        </>
+        </LangProvider>
     );
 }

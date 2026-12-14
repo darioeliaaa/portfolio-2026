@@ -7,13 +7,14 @@ import { config } from "@/data/config";
 import { themeDisclaimers } from "@/data/constants";
 import { lockScroll, scrollToId } from "@/lib/scroll";
 import { getTheme, setTheme, toast, type Theme } from "@/lib/ui";
+import { useLang, useT } from "@/lib/i18n";
 
-export const NAV = [
-    { id: "skills", label: "Skills" },
-    { id: "progetti", label: "Progetti" },
-    { id: "chi-sono", label: "Chi sono" },
-    { id: "tariffe", label: "Tariffe" },
-    { id: "contatti", label: "Contatti" },
+const NAV = [
+    { id: "skills", label: "Skills", en: "Skills" },
+    { id: "progetti", label: "Progetti", en: "Work" },
+    { id: "chi-sono", label: "Chi sono", en: "About" },
+    { id: "tariffe", label: "Tariffe", en: "Pricing" },
+    { id: "contatti", label: "Contatti", en: "Contact" },
 ];
 
 const SOCIAL = [
@@ -36,6 +37,10 @@ export default function SiteHeader() {
     const [open, setOpen] = useState(false);
     const [theme, setThemeState] = useState<Theme>("light");
     const [current, setCurrent] = useState<string | null>(null);
+    const { lang, setLang } = useLang();
+    const t = useT();
+    const other = lang === "en" ? "it" : "en";
+    const switchLang = () => setLang(other);
 
     useEffect(() => setThemeState(getTheme()), []);
 
@@ -82,7 +87,7 @@ export default function SiteHeader() {
         const next: Theme = theme === "dark" ? "light" : "dark";
         setTheme(next);
         setThemeState(next);
-        const list = themeDisclaimers[next];
+        const list = themeDisclaimers[lang][next];
         toast({ title: list[Math.floor(Math.random() * list.length)] });
     };
 
@@ -92,7 +97,7 @@ export default function SiteHeader() {
                 <Link href="/" className="site-header__brand" onClick={go("top")}>
                     Dario Elia
                 </Link>
-                <nav className="site-header__nav" aria-label="Sezioni">
+                <nav className="site-header__nav" aria-label={t("Sezioni", "Sections")}>
                     {NAV.map((n) => (
                         <a
                             key={n.id}
@@ -101,24 +106,33 @@ export default function SiteHeader() {
                             className={"paren" + (current === n.id ? " is-current" : "")}
                             aria-current={current === n.id ? "true" : undefined}
                         >
-                            {n.label}
+                            {t(n.label, n.en)}
                         </a>
                     ))}
                 </nav>
                 <div className="site-header__end">
+                    <button
+                        type="button"
+                        className="paren site-header__lang"
+                        onClick={switchLang}
+                        lang={other}
+                        aria-label={lang === "en" ? "Passa all'italiano" : "Switch to English"}
+                    >
+                        {other.toUpperCase()}
+                    </button>
                     <Link href="/cv" className="paren site-header__cv">
                         CV
                     </Link>
                     <button type="button" className="paren site-header__theme" onClick={toggleTheme}>
                         {/* il nome letto contiene la parola visibile, così funziona anche "clicca Scuro" a voce */}
-                        <span className="sr-only">Passa al tema </span>
-                        {theme === "dark" ? "Chiaro" : "Scuro"}
+                        <span className="sr-only">{t("Passa al tema ", "Switch to ")}</span>
+                        {theme === "dark" ? t("Chiaro", "Light") : t("Scuro", "Dark")}
                     </button>
                     {config.available && (
-                        <span className="site-header__status" title={config.availabilityLabel}>
+                        <span className="site-header__status" title={t(config.availabilityLabel, config.availabilityLabelEn)}>
                             <Spark />
-                            <span className="site-header__status-long">{config.availabilityLabel}</span>
-                            <span className="site-header__status-short">Disponibile</span>
+                            <span className="site-header__status-long">{t(config.availabilityLabel, config.availabilityLabelEn)}</span>
+                            <span className="site-header__status-short">{t("Disponibile", "Available")}</span>
                         </span>
                     )}
                     <button
@@ -137,24 +151,27 @@ export default function SiteHeader() {
                 <div className="menu__top">
                     <span>Dario Elia</span>
                     <button type="button" className="paren" onClick={() => setOpen(false)}>
-                        Chiudi
+                        {t("Chiudi", "Close")}
                     </button>
                 </div>
                 <nav className="menu__links" aria-label="Menu">
                     {NAV.map((n, i) => (
                         <a key={n.id} href={`/#${n.id}`} onClick={go(n.id)} style={{ ["--i" as string]: i }}>
                             <span className="mono">{String(i + 1).padStart(2, "0")}</span>
-                            {n.label}
+                            {t(n.label, n.en)}
                         </a>
                     ))}
                     <Link href="/cv" onClick={() => setOpen(false)} style={{ ["--i" as string]: NAV.length }}>
                         <span className="mono">{String(NAV.length + 1).padStart(2, "0")}</span>
-                        Curriculum
+                        {t("Curriculum", "Résumé")}
                     </Link>
                 </nav>
                 <div className="menu__bottom">
                     <button type="button" className="paren" onClick={toggleTheme}>
-                        {theme === "dark" ? "Tema chiaro" : "Tema scuro"}
+                        {theme === "dark" ? t("Tema chiaro", "Light theme") : t("Tema scuro", "Dark theme")}
+                    </button>
+                    <button type="button" className="paren" onClick={switchLang} lang={other}>
+                        {lang === "en" ? "Italiano" : "English"}
                     </button>
                     <div className="menu__social">
                         {SOCIAL.map((s) => (
@@ -165,7 +182,7 @@ export default function SiteHeader() {
                     </div>
                     {config.available && (
                         <p className="menu__status">
-                            <Spark /> {config.availabilityLabel}
+                            <Spark /> {t(config.availabilityLabel, config.availabilityLabelEn)}
                         </p>
                     )}
                 </div>

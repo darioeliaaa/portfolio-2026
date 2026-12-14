@@ -13,12 +13,15 @@ export type Plan = {
     price: string;
     description: string;
     features: string[];
+    /** Le stesse voci in inglese (il nome italiano resta la chiave usata dal form). */
+    en: { name: string; description: string; features: string[] };
     isPopular?: boolean;
 };
 
 export const pricingPlans: Plan[] = [
     {
         name: "Landing Page",
+        en: { name: "Landing Page", description: "A single high-impact page, perfect for events, promotions or service launches.", features: ["Scrolling sections", "Contact form", "Clear calls to action"] },
         price: "300€",
         description:
             "Una singola pagina d'impatto, perfetta per eventi, promozioni o lancio di servizi.",
@@ -26,6 +29,7 @@ export const pricingPlans: Plan[] = [
     },
     {
         name: "Sito Vetrina",
+        en: { name: "Showcase Website", description: "Ideal for freelancers and small businesses that want to be found online.", features: ["Up to 5/6 pages", "Responsive design", "Basic SEO"] },
         price: "600€",
         description:
             "Ideale per liberi professionisti e piccole attività che vogliono farsi trovare online.",
@@ -34,6 +38,7 @@ export const pricingPlans: Plan[] = [
     },
     {
         name: "Sito Aziendale",
+        en: { name: "Company Website", description: "A solid structure for SMEs and firms, with advanced features.", features: ["Up to 15 pages", "Multilingual support", "Newsletter/CRM integration"] },
         price: "1.200€",
         description:
             "Struttura solida per PMI e studi associati, con funzionalità avanzate.",
@@ -41,6 +46,7 @@ export const pricingPlans: Plan[] = [
     },
     {
         name: "E-Commerce Base",
+        en: { name: "Basic E-commerce", description: "For those starting to sell online with an essential catalogue and secure payments.", features: ["Up to ~50 products", "Cart and payments", "Order management panel"] },
         price: "1.000€",
         description:
             "Per chi inizia a vendere online con un catalogo essenziale e pagamenti sicuri.",
@@ -48,6 +54,7 @@ export const pricingPlans: Plan[] = [
     },
     {
         name: "E-Commerce Avanzato",
+        en: { name: "Advanced E-commerce", description: "A complete solution for established shops or businesses with complex catalogues.", features: ["Complex product variants", "Advanced search filters", "Invoicing integration"] },
         price: "2.000€",
         description:
             "Soluzione completa per negozi affermati o attività con cataloghi complessi.",
@@ -59,6 +66,7 @@ export const pricingPlans: Plan[] = [
     },
     {
         name: "Web App / Portali",
+        en: { name: "Web Apps / Portals", description: "Custom collaborative platforms, booking apps or tailored dashboards.", features: ["Private user area", "Custom backend logic", "Dedicated database"] },
         price: "1.800€",
         description:
             "Piattaforme collaborative su misura, app per prenotazioni o dashboard personalizzate.",
@@ -66,6 +74,7 @@ export const pricingPlans: Plan[] = [
     },
     {
         name: "App Mobile",
+        en: { name: "Mobile App", description: "A custom native Android app, from the backend to publishing on the store.", features: ["Dedicated backend included", "Publishing on Google Play", "Push notifications"] },
         // ⚠️ Prezzo di partenza indicativo, non verificato con te: un'app
         // nativa costa di più di un sito perché ci sono più fasi (backend
         // dedicato, test su più dispositivi, pubblicazione sullo store).

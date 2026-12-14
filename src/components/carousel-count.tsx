@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type RefObject } from "react";
+import { useT } from "@/lib/i18n";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -10,6 +11,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
  */
 export default function CarouselCount({ target, total }: { target: RefObject<HTMLElement | null>; total: number }) {
     const [index, setIndex] = useState(0);
+    const t = useT();
 
     useEffect(() => {
         const el = target.current;
@@ -34,7 +36,7 @@ export default function CarouselCount({ target, total }: { target: RefObject<HTM
             <span className="ccount__bar">
                 <i style={{ width: `${((index + 1) / total) * 100}%` }} />
             </span>
-            <span>{index + 1 < total ? "Scorri →" : "← Indietro"}</span>
+            <span>{index + 1 < total ? t("Scorri →", "Scroll →") : t("← Indietro", "← Back")}</span>
         </p>
     );
 }

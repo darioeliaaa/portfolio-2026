@@ -141,6 +141,11 @@ select {
   border-radius: 2px;
 }
 
+/* in inglese la pagina aspetta che React abbia cambiato i testi (vedi src/lib/i18n.tsx) */
+html[data-lang="en"]:not(.lang-ready) body {
+  visibility: hidden;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

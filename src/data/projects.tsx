@@ -2,6 +2,8 @@
 // universitari, lavori (consegnati e online davvero) e dimostrativi (case study miei).
 // Testi portati dal portfolio precedente.
 import type { ReactNode } from "react";
+import type { Lang } from "@/lib/i18n";
+import { PROJECTS_EN } from "./projects-en";
 
 export type ProjectGroup = "universitari" | "lavori" | "dimostrativi";
 
@@ -374,7 +376,7 @@ export const projects: Project[] = [
                         Piattaforma enterprise per la gestione dei viaggi e delle prenotazioni, sviluppata in team.
                     </p>
                     <p>
-                        Progetto universitario enterprise realizzato tra Aprile e Luglio collaborando in un team di 4 persone. Tripify offre un'esperienza completa per la pianificazione e l'organizzazione di itinerari complessi, con un backend a microservizi e un client mobile nativo.
+                        Progetto universitario enterprise realizzato tra aprile e settembre collaborando in un team di 4 persone. Tripify offre un'esperienza completa per la pianificazione e l'organizzazione di itinerari complessi, con un backend a microservizi e un client mobile nativo.
                     </p>
 
                     <h3>Backend a Microservizi</h3>
@@ -950,8 +952,45 @@ export const GROUP_LABEL: Record<ProjectGroup, string> = {
     dimostrativi: "Dimostrativo",
 };
 
+/** Gruppi, etichette e note in inglese. */
+export const PROJECT_GROUPS_EN: Record<ProjectGroup, { label: string; note: string }> = {
+    universitari: { label: "University", note: "Projects born at Unical, almost all team work: for each one I say which part is mine." },
+    lavori: { label: "Client work", note: "Things I designed, built and actually put online." },
+    dimostrativi: {
+        label: "Showcase",
+        note: "Case studies I started on my own, not commissioned: I build them to test a design idea or a technology. No client behind them; data and contacts are placeholders.",
+    },
+};
+export const GROUP_LABEL_EN: Record<ProjectGroup, string> = {
+    universitari: "University",
+    lavori: "Client work",
+    dimostrativi: "Showcase",
+};
+
+export const groupLabelOf = (p: Project, lang: Lang) => (lang === "en" ? GROUP_LABEL_EN : GROUP_LABEL)[p.group];
+export const groupsOf = (lang: Lang) =>
+    PROJECT_GROUPS.map((g) => (lang === "en" ? { id: g.id, ...PROJECT_GROUPS_EN[g.id] } : g));
+
+/**
+ * Il progetto nella lingua scelta. `translated` è false quando in inglese manca il testo
+ * completo: la pagina mostra quello italiano con un avviso.
+ */
+export function localizeProject(p: Project, lang: Lang): Project & { translated: boolean } {
+    if (lang === "it") return { ...p, translated: true };
+    const en = PROJECTS_EN[p.id];
+    return {
+        ...p,
+        title: en?.title ?? p.title,
+        lead: en?.lead ?? p.lead,
+        category: en?.category ?? p.category,
+        content: en?.content ?? p.content,
+        translated: Boolean(en?.content),
+    };
+}
+
 /** La nota del gruppo, mostrata accanto allo stack: solo per i dimostrativi, che vanno spiegati. */
-export const groupNoteOf = (p: Project) => (p.group === "dimostrativi" ? PROJECT_GROUPS.find((g) => g.id === "dimostrativi")!.note : null);
+export const groupNoteOf = (p: Project, lang: Lang = "it") =>
+    p.group === "dimostrativi" ? (lang === "en" ? PROJECT_GROUPS_EN.dimostrativi.note : PROJECT_GROUPS.find((g) => g.id === "dimostrativi")!.note) : null;
 
 /** Indirizzo della pagina del progetto: "trediciTattoo" → "tredici-tattoo". */
 export const projectSlug = (id: string) => id.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase());

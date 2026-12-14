@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { z } from "zod";
 import { planByName, subjectForPlan } from "@/data/pricing-plans";
 import { toast } from "@/lib/ui";
+import { useLang } from "@/lib/i18n";
 
 /** Il messaggio parte dal sito: POST alla rotta interna, che invia l'email lato server. */
 const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT?.trim() || "/api/contact";
@@ -18,15 +19,30 @@ const SUBJECTS = [
     "Altro",
 ] as const;
 
-const schema = z.object({
-    fullName: z.string().min(2, "Il nome completo deve contenere almeno 2 caratteri"),
-    email: z.string().email("Inserisci un indirizzo email valido"),
-    subject: z.string().min(1, "Seleziona di cosa hai bisogno"),
-    message: z.string().min(10, "Il messaggio deve contenere almeno 10 caratteri"),
-});
-type Errors = Partial<Record<keyof z.infer<typeof schema>, string>>;
+/** Le voci del menu in inglese: il valore inviato resta quello italiano, così le email che ricevo sono uniformi. */
+const SUBJECTS_EN: Record<(typeof SUBJECTS)[number], string> = {
+    "Sito vetrina / Landing page": "Showcase website / Landing page",
+    "E-commerce": "E-commerce",
+    "Web app / Portale su misura": "Custom web app / Portal",
+    "App mobile": "Mobile app",
+    "Manutenzione o restyling": "Maintenance or redesign",
+    "Proposta di lavoro": "Job offer",
+    Altro: "Other",
+};
+
+const makeSchema = (en: boolean) =>
+    z.object({
+        fullName: z.string().min(2, en ? "Your full name needs at least 2 characters" : "Il nome completo deve contenere almeno 2 caratteri"),
+        email: z.string().email(en ? "Enter a valid email address" : "Inserisci un indirizzo email valido"),
+        subject: z.string().min(1, en ? "Choose what you need" : "Seleziona di cosa hai bisogno"),
+        message: z.string().min(10, en ? "Your message needs at least 10 characters" : "Il messaggio deve contenere almeno 10 caratteri"),
+    });
+type Errors = Partial<Record<"fullName" | "email" | "subject" | "message", string>>;
 
 export default function ContactForm() {
+    const { lang } = useLang();
+    const en = lang === "en";
+    const L = (it: string, eng: string) => (en ? eng : it);
     const [fullName, setFullName] = useState("");
     const [email, setEmail] = useState("");
     const [subject, setSubject] = useState<string>(SUBJECTS[0]);
@@ -41,12 +57,20 @@ export default function ContactForm() {
     const applyPlan = useCallback((planName: string) => {
         if (planName === "Manutenzione & Hosting") {
             setSubject("Manutenzione o restyling");
-            setMessage("Mi interessa il pacchetto Manutenzione & Hosting (50€/mese).\n\n");
+            setMessage(
+                document.documentElement.getAttribute("data-lang") === "en"
+                    ? "I'm interested in the Maintenance & Hosting package (€50/month).\n\n"
+                    : "Mi interessa il pacchetto Manutenzione & Hosting (50€/mese).\n\n",
+            );
         } else {
             const plan = planByName(planName);
             if (!plan) return;
             setSubject(subjectForPlan(plan.name));
-            setMessage(`Vorrei un preventivo per: ${plan.name} (da ${plan.price}).\n\n`);
+            setMessage(
+                document.documentElement.getAttribute("data-lang") === "en"
+                    ? `I'd like a quote for: ${plan.en.name} (from ${plan.price}).\n\n`
+                    : `Vorrei un preventivo per: ${plan.name} (da ${plan.price}).\n\n`,
+            );
         }
         setSent(false);
         window.setTimeout(() => messageRef.current?.focus({ preventScroll: true }), 1500);
@@ -69,7 +93,7 @@ export default function ContactForm() {
             setSent(true);
             return;
         }
-        const result = schema.safeParse({ fullName, email, subject, message });
+        const result = makeSchema(en).safeParse({ fullName, email, subject, message });
         if (!result.success) {
             const next: Errors = {};
             result.error.issues.forEach((issue) => {
@@ -87,17 +111,17 @@ export default function ContactForm() {
                 body: JSON.stringify({ name: fullName, email, subject, message, company: honeypot.current?.value ?? "" }),
             });
             const data = await res.json().catch(() => ({}));
-            if (!res.ok) throw new Error(data.error || "Non sono riuscito a inviare il messaggio. Riprova tra poco.");
-            toast({ title: "Messaggio inviato 🎉", description: "Grazie! Ti rispondo il prima possibile." });
+            if (!res.ok) throw new Error(data.error || L("Non sono riuscito a inviare il messaggio. Riprova tra poco.", "I couldn't send the message. Please try again shortly."));
+            toast({ title: L("Messaggio inviato 🎉", "Message sent 🎉"), description: L("Grazie! Ti rispondo il prima possibile.", "Thanks! I'll get back to you as soon as I can.") });
             setSent(true);
             setFullName("");
             setEmail("");
             setSubject(SUBJECTS[0]);
             setMessage("");
         } catch (err) {
-            const msg = err instanceof Error ? err.message : "Non sono riuscito a inviare il messaggio. Riprova tra poco.";
+            const msg = err instanceof Error ? err.message : L("Non sono riuscito a inviare il messaggio. Riprova tra poco.", "I couldn't send the message. Please try again shortly.");
             setSendError(msg);
-            toast({ title: "Invio non riuscito", description: msg });
+            toast({ title: L("Invio non riuscito", "Sending failed"), description: msg });
         } finally {
             setLoading(false);
         }
@@ -110,20 +134,20 @@ export default function ContactForm() {
             <span className="cform__mark cform__mark--bl" aria-hidden>+</span>
             <span className="cform__mark cform__mark--br" aria-hidden>+</span>
 
-            <p className="cform__title">Scrivimi due righe</p>
-            <p className="cform__hint muted">Più dettagli mi dai, più preciso sarà il preventivo.</p>
+            <p className="cform__title">{L("Scrivimi due righe", "Drop me a line")}</p>
+            <p className="cform__hint muted">{L("Più dettagli mi dai, più preciso sarà il preventivo.", "The more detail you give me, the more precise the quote.")}</p>
 
             <div className="cform__hp" aria-hidden>
-                <label htmlFor="company-website">Non compilare questo campo</label>
+                <label htmlFor="company-website">{L("Non compilare questo campo", "Leave this field empty")}</label>
                 <input ref={honeypot} id="company-website" name="company-website" type="text" tabIndex={-1} autoComplete="off" />
             </div>
 
             <div className="cform__row">
-                <label htmlFor="cf-name">Nome completo</label>
+                <label htmlFor="cf-name">{L("Nome completo", "Full name")}</label>
                 <input
                     id="cf-name"
                     name="name"
-                    placeholder="Il tuo nome"
+                    placeholder={L("Il tuo nome", "Your name")}
                     autoComplete="name"
                     value={fullName}
                     onChange={(e) => {
@@ -136,12 +160,12 @@ export default function ContactForm() {
                 {errors.fullName && <p id="err-name" className="cform__err">{errors.fullName}</p>}
             </div>
             <div className="cform__row">
-                <label htmlFor="cf-email">Indirizzo email</label>
+                <label htmlFor="cf-email">{L("Indirizzo email", "Email address")}</label>
                 <input
                     id="cf-email"
                     name="email"
                     type="email"
-                    placeholder="tu@esempio.com"
+                    placeholder={L("tu@esempio.com", "you@example.com")}
                     autoComplete="email"
                     value={email}
                     onChange={(e) => {
@@ -154,24 +178,24 @@ export default function ContactForm() {
                 {errors.email && <p id="err-email" className="cform__err">{errors.email}</p>}
             </div>
             <div className="cform__row">
-                <label htmlFor="cf-subject">Di cosa hai bisogno?</label>
+                <label htmlFor="cf-subject">{L("Di cosa hai bisogno?", "What do you need?")}</label>
                 <select id="cf-subject" name="subject" value={subject} onChange={(e) => setSubject(e.target.value)}>
                     {SUBJECTS.map((s) => (
                         <option key={s} value={s}>
-                            {s}
+                            {L(s, SUBJECTS_EN[s])}
                         </option>
                     ))}
                 </select>
             </div>
             <div className="cform__row">
-                <label htmlFor="cf-message">Il tuo messaggio</label>
+                <label htmlFor="cf-message">{L("Il tuo messaggio", "Your message")}</label>
                 <div className="cform__msg">
                     <textarea
                         ref={messageRef}
                         id="cf-message"
                         name="message"
                         rows={5}
-                        placeholder="Parlami del tuo progetto: obiettivi, tempi e budget indicativo…"
+                        placeholder={L("Parlami del tuo progetto: obiettivi, tempi e budget indicativo…", "Tell me about your project: goals, timing and a rough budget…")}
                         value={message}
                         onChange={(e) => {
                             setMessage(e.target.value);
@@ -181,14 +205,14 @@ export default function ContactForm() {
                         aria-describedby={errors.message ? "err-message" : "hint-message"}
                     />
                     <button type="submit" className="cform__send" disabled={loading}>
-                        {loading ? "Invio…" : <span className="paren">Invia messaggio</span>}
+                        {loading ? L("Invio…", "Sending…") : <span className="paren">{L("Invia messaggio", "Send message")}</span>}
                     </button>
                 </div>
                 {errors.message && <p id="err-message" className="cform__err">{errors.message}</p>}
                 <p id="hint-message" className="cform__privacy muted">
-                    Uso i tuoi dati solo per risponderti, e non li cedo a nessuno.{" "}
+                    {L("Uso i tuoi dati solo per risponderti, e non li cedo a nessuno.", "I only use your data to reply to you, and never pass it on.")}{" "}
                     <a href="/privacy" className="link-u">
-                        Informativa privacy
+                        {L("Informativa privacy", "Privacy notice")}
                     </a>
                 </p>
             </div>
@@ -199,7 +223,7 @@ export default function ContactForm() {
             )}
             {sent && !sendError && (
                 <p role="status" className="cform__ok">
-                    Messaggio inviato. Grazie! Ti rispondo il prima possibile.
+                    {L("Messaggio inviato. Grazie! Ti rispondo il prima possibile.", "Message sent. Thanks! I'll get back to you as soon as I can.")}
                 </p>
             )}
         </form>
