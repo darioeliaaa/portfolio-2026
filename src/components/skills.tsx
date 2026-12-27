@@ -26,7 +26,7 @@ function UsedIn({ skill }: { skill: Skill }) {
     const t = useT();
     const ids = SKILL_PROJECTS[skill.name as SkillNames];
     if (!ids.length)
-        return <span className="skills__used muted">{t("Nessun progetto qui: viene dai corsi.", "No project here: it comes from my courses.")}</span>;
+        return <span className="skills__used muted">{t("Nessun progetto in questa pagina.", "No project on this page.")}</span>;
     return (
         <span className="skills__used">
             <span className="mono muted">{t("Nei progetti:", "In projects:")}</span>{" "}

@@ -13,7 +13,7 @@ const NAV = [
     { id: "skills", label: "Skills", en: "Skills" },
     { id: "progetti", label: "Progetti", en: "Work" },
     { id: "chi-sono", label: "Chi sono", en: "About" },
-    { id: "tariffe", label: "Tariffe", en: "Pricing" },
+    { id: "servizi", label: "Servizi", en: "Services" },
     { id: "contatti", label: "Contatti", en: "Contact" },
 ];
 

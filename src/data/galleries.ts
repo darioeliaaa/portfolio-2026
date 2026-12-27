@@ -1500,13 +1500,13 @@ export const galleries: Record<string, Gallery> = {
                     "full": "/assets/gallery/portfolio/06-chi-sono-52159c76-2880.webp"
                 },
                 {
-                    "label": "Servizi e prezzi",
-                    "path": "/#tariffe",
+                    "label": "Servizi",
+                    "path": "/#servizi",
                     "w": 2880,
                     "h": 1800,
-                    "rail": "/assets/gallery/portfolio/07-tariffe-73d3a6cd-1280.webp",
+                    "rail": "/assets/gallery/portfolio/07-servizi-bfda7a69-1280.webp",
                     "railW": 1280,
-                    "full": "/assets/gallery/portfolio/07-tariffe-73d3a6cd-2880.webp"
+                    "full": "/assets/gallery/portfolio/07-servizi-bfda7a69-2880.webp"
                 },
                 {
                     "label": "Contatti",
@@ -1570,12 +1570,12 @@ export const galleries: Record<string, Gallery> = {
                     "full": "/assets/gallery/portfolio/m-04-scheda-progetto-f176f59b-1170.webp"
                 },
                 {
-                    "label": "Servizi e prezzi",
+                    "label": "Servizi",
                     "w": 1170,
                     "h": 2532,
-                    "rail": "/assets/gallery/portfolio/m-05-tariffe-10ed6e1e-640.webp",
+                    "rail": "/assets/gallery/portfolio/m-05-servizi-516051f4-640.webp",
                     "railW": 640,
-                    "full": "/assets/gallery/portfolio/m-05-tariffe-10ed6e1e-1170.webp"
+                    "full": "/assets/gallery/portfolio/m-05-servizi-516051f4-1170.webp"
                 },
                 {
                     "label": "Contatti",

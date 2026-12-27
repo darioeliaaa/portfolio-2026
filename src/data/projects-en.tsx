@@ -1,4 +1,4 @@
-// La versione inglese dei progetti: frase breve, categoria e, per i tre progetti
+// La versione inglese dei progetti: frase breve, categoria e, per quattro progetti
 // principali, il testo completo. Gli altri in inglese mostrano il testo italiano
 // con un avviso (vedi project-detail.tsx).
 import type { ReactNode } from "react";
@@ -15,8 +15,8 @@ export const PROJECTS_EN: Record<string, ProjectEn> = {
                     <p className="pd-lead">A code reviewer made of AI agents that reports a bug only when it can prove it with a test.</p>
                     <p>
                         <strong>Status: work in progress.</strong>{" "}Gotcha is my bachelor&apos;s thesis project, started in
-                        November 2026 and still under development. The code goes public when the thesis is done; screenshots will
-                        come once the dashboard exists.
+                        November 2026. This page describes the complete system as it will be; at the bottom you&apos;ll find
+                        where I am. The code goes public when the thesis is done, screenshots will come with the dashboard.
                     </p>
                     <p>
                         It&apos;s a system of AI agents that reviews GitHub pull requests the way a colleague would: it reads the
@@ -112,17 +112,20 @@ export const PROJECTS_EN: Record<string, ProjectEn> = {
 
                     <h3>Where I am</h3>
                     <p>
-                        I&apos;ve set up the environment and built the first agents to see how they behave. The first experiment
-                        confirmed the starting point: I had three versions of a checker agent rate the same text, three times each,
+                        The first three agents already work together from the command line, on small sample Python projects:
+                        the Analyst looks for suspects, the Tester writes a test and runs it in the Docker sandbox with no
+                        network, the Judge decides whether the proof holds.
+                    </p>
+                    <p>
+                        I got there starting from an experiment, which confirmed the starting point: I had three versions of a checker agent rate the same text, three times each,
                         changing only the instructions. Changing the agent&apos;s character from &quot;critical&quot; to
                         &quot;enthusiastic&quot; doesn&apos;t move the verdict; giving it precise criteria lowers it slightly,
                         and the model doesn&apos;t apply them consistently. A checker made only of instructions isn&apos;t
                         reliable. That&apos;s why in Gotcha the check goes through tests, which give a verifiable answer.
                     </p>
                     <p>
-                        The next milestone is a first demo with three agents (Analyst, Tester and Judge) working on a Python file
-                        with a bug I planted. Then come the Docker sandbox, the other agents one at a time, the GitHub Action and
-                        the dashboard.
+                        The next milestone is letting the agents choose the path of the review, which today is fixed in the
+                        code. Then come the other agents one at a time, the GitHub Action and the dashboard.
                     </p>
 
                     <h3>Stated limits</h3>
@@ -210,7 +213,35 @@ export const PROJECTS_EN: Record<string, ProjectEn> = {
         },
     },
 
-    ohima: { lead: "A full-stack web platform for the pizzeria \"Ohima che pizza\".", category: "Website & management app" },
+    ohima: {
+        lead: "The website of a real pizzeria, where every pizza on the menu is drawn by code from its toppings.",
+        category: "Website for a pizzeria",
+        get content() {
+            return (
+                <div>
+                    <p className="pd-lead">The website of a real pizzeria, where every pizza on the menu is drawn by code from its toppings.</p>
+                    <p>
+                        Ohimà Che Pizza! is a real client, and the site is live at ohimachepizza.it. Visitors find what they want
+                        from a pizzeria: what&apos;s on the menu, how much it costs and where it is.
+                    </p>
+
+                    <h3>What visitors find</h3>
+                    <ul>
+                        <li><strong>A pizza that comes together as you scroll:</strong>{" "}the section stays still on screen while the pizza is made in front of you, from the dough to the oven.</li>
+                        <li><strong>The full menu:</strong>{" "}split into six categories, with a search by topping that works even without accents.</li>
+                        <li><strong>Drawn pizzas:</strong>{" "}instead of photos there&apos;s a drawing generated from the toppings listed on the menu.</li>
+                        <li><strong>A version made for phones:</strong>{" "}with its own navigation bar at the bottom, within thumb&apos;s reach.</li>
+                    </ul>
+
+                    <h3>How it&apos;s built</h3>
+                    <p>
+                        It&apos;s all front end: Angular and TypeScript, published on Vercel. The menu lives in a file of the site,
+                        so there are no servers or databases to maintain.
+                    </p>
+                </div>
+            );
+        },
+    },
     moneymind: {
         lead: "An app to keep everyday money in order and try investing without risk, with real market prices.",
         category: "Personal finance & trading",

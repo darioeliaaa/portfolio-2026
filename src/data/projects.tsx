@@ -50,8 +50,8 @@ export const projects: Project[] = [
                     </p>
                     <p>
                         <strong>Stato: work in progress.</strong>{" "}Gotcha è il progetto della mia tesi triennale,
-                        avviato a novembre 2026 e ancora in sviluppo. Il codice sarà pubblico a fine tesi; le schermate
-                        arriveranno quando ci sarà la dashboard.
+                        avviato a novembre 2026. Qui racconto come sarà il sistema completo; in fondo c&apos;è a che punto
+                        sono. Il codice sarà pubblico a fine tesi, le schermate arriveranno con la dashboard.
                     </p>
                     <p>
                         È un sistema di agenti AI che revisiona le pull request su GitHub come farebbe un collega:
@@ -161,8 +161,12 @@ export const projects: Project[] = [
 
                     <h3>A che punto sono</h3>
                     <p>
-                        Ho preparato l&apos;ambiente e costruito i primi agenti per capire come si comportano. Il primo
-                        esperimento ha confermato il punto di partenza: ho fatto valutare lo stesso testo a tre versioni
+                        I primi tre agenti lavorano già insieme da riga di comando, su piccoli progetti Python di prova:
+                        l&apos;Analista cerca i sospetti, il Tester scrive un test e lo esegue nella sandbox Docker senza
+                        rete, il Giudice decide se la prova vale.
+                    </p>
+                    <p>
+                        Ci sono arrivato partendo da un esperimento, che ha confermato il punto di partenza: ho fatto valutare lo stesso testo a tre versioni
                         di un agente controllore, tre volte ciascuna, cambiando solo le istruzioni. Cambiare il
                         carattere dell&apos;agente da &quot;critico&quot; a &quot;entusiasta&quot; non sposta il
                         giudizio; dargli criteri precisi lo abbassa di poco, e il modello non li applica in modo
@@ -170,9 +174,8 @@ export const projects: Project[] = [
                         controllo passa dai test, che danno una risposta verificabile.
                     </p>
                     <p>
-                        Il prossimo traguardo è una prima demo con tre agenti (Analista, Tester e Giudice) che lavorano
-                        su un file Python con un bug messo da me. Poi arrivano la sandbox Docker, gli altri agenti uno
-                        alla volta, la GitHub Action e la dashboard.
+                        Il prossimo traguardo è far scegliere agli agenti la strada della revisione, che oggi è fissa
+                        nel codice. Poi arrivano gli altri agenti uno alla volta, la GitHub Action e la dashboard.
                     </p>
 
                     <h3>Limiti dichiarati</h3>
@@ -238,39 +241,41 @@ export const projects: Project[] = [
     {
         id: "ohima",
         group: "lavori",
-        lead: "Piattaforma web full-stack per la pizzeria \"Ohima che pizza\".",
-        category: "Sito Web & Gestionale",
-        title: "Ohima che pizza",
+        lead: "Il sito di una pizzeria vera, dove ogni pizza del menu è disegnata dal codice a partire dai suoi ingredienti.",
+        category: "Sito web per una pizzeria",
+        title: "Ohimà Che Pizza!",
         src: "/assets/projects-screenshots/ohimachepizza/home.webp",
         live: "https://www.ohimachepizza.it",
         github: "https://github.com/darioeliaaa/ohima-che-pizza",
         skills: {
-            frontend: [
-                "Angular",
-                "Vercel",
-            ],
-            backend: [
-                "Spring Boot",
-                "Neon DB",
-                "Render",
-            ],
+            frontend: ["Angular", "TypeScript", "HTML/CSS", "Vercel"],
+            backend: [],
         },
         get content() {
             return (
                 <div>
                     <p className="pd-lead">
-                        Piattaforma web full-stack per la pizzeria "Ohima che pizza".
+                        Il sito di una pizzeria vera, dove ogni pizza del menu è disegnata dal codice a partire dai suoi
+                        ingredienti.
                     </p>
                     <p>
-                        Sviluppo di un ecosistema digitale completo gestendo l'intero ciclo di vita del software, dal frontend interattivo fino all'infrastruttura cloud e al database serverless.
+                        Ohimà Che Pizza! è un cliente vero, e il sito è online su ohimachepizza.it. Chi lo apre trova
+                        quello che cerca da una pizzeria: cosa si mangia, quanto costa e dove si trova.
                     </p>
 
-                    <h3>Architettura e Stack</h3>
+                    <h3>Cosa trova chi lo visita</h3>
                     <ul>
-                        <li><strong>Frontend:</strong> Componenti reattivi e modulari sviluppati in Angular, con deploy continuo e ottimizzato su Vercel.</li>
-                        <li><strong>Backend:</strong> Sviluppo di API RESTful robuste e sicure in Java con Spring Boot, ospitate sull'infrastruttura cloud di Render.</li>
-                        <li><strong>Database:</strong> Utilizzo di Neon (PostgreSQL in ambiente serverless) per garantire uno storage dei dati affidabile e ad alte prestazioni.</li>
+                        <li><strong>Una pizza che nasce mentre scorri:</strong>{" "}la sezione resta ferma sullo schermo e la pizza si prepara davanti a te, dall&apos;impasto al forno.</li>
+                        <li><strong>Il menu completo:</strong>{" "}diviso in sei categorie, con una ricerca per ingrediente che funziona anche se scrivi senza accenti.</li>
+                        <li><strong>Le pizze disegnate:</strong>{" "}al posto delle foto c&apos;è un disegno generato dagli ingredienti scritti nel menu.</li>
+                        <li><strong>Una versione pensata per il telefono:</strong>{" "}con la sua barra di navigazione in basso, a portata di pollice.</li>
                     </ul>
+
+                    <h3>Com&apos;è fatto</h3>
+                    <p>
+                        È tutto front-end: Angular e TypeScript, pubblicato su Vercel. Il menu sta in un file del sito,
+                        quindi non ci sono server o database da mantenere.
+                    </p>
                 </div>
             );
         },
@@ -564,7 +569,7 @@ export const projects: Project[] = [
                     </p>
                     <p>
                         Un case study personale, non un incarico commissionato: la fascia
-                        &quot;E-Commerce Avanzato&quot; del mio listino, quella dove doveva
+                        &quot;E-Commerce Avanzato&quot; dei miei servizi, quella dove doveva
                         succedere qualcosa che i tre progetti precedenti non avevano ancora
                         mostrato. Un telaista di Novi Ligure — il paese di Coppi, non a caso —
                         che vende telai in acciaio brasati a mano. L&apos;idea di partenza era
@@ -630,7 +635,7 @@ export const projects: Project[] = [
                     </p>
                     <p>
                         Un case study personale, non un incarico commissionato: la fascia
-                        &quot;E-Commerce Base&quot; del mio listino, con dentro il 3D vero.
+                        &quot;E-Commerce Base&quot; dei miei servizi, con dentro il 3D vero.
                         L&apos;idea di partenza era scappare dall&apos;estetica da e-shop
                         gourmet — bottiglia fotografata in controluce, fondo bianco, tre
                         peperoncini come indicatore di piccantezza — e trattare ogni salsa
@@ -650,7 +655,7 @@ export const projects: Project[] = [
                         <li><strong>Catalogo</strong> di 12 salse su quattro linee, filtrabile e ordinabile per piccantezza, con formati e prezzi diversi per prodotto.</li>
                         <li><strong>Carrello persistente:</strong> signal Angular specchiati in <code>localStorage</code>, ma letti solo dopo l&apos;idratazione — altrimenti l&apos;HTML del client non combacia con quello prerenderizzato dal server.</li>
                         <li><strong>Checkout completo</strong> con Reactive Forms e validazione vera (carta, CAP, email). Il pagamento è dichiaratamente simulato: la logica è pronta, manca solo il gateway.</li>
-                        <li><strong>Pannello ordini</strong> per il negoziante, filtrabile per stato, con tracking — la voce &quot;gestione ordini&quot; del listino, resa visibile invece che promessa.</li>
+                        <li><strong>Pannello ordini</strong> per il negoziante, filtrabile per stato, con tracking — la voce &quot;gestione ordini&quot; del servizio, resa visibile invece che promessa.</li>
                     </ul>
 
                     <h3>Due dati di piccantezza, non stelline</h3>
@@ -700,7 +705,7 @@ export const projects: Project[] = [
                     </p>
                     <p>
                         Un case study personale, non un incarico commissionato: la fascia
-                        &quot;Sito Aziendale&quot; del mio listino. Il punto non era fare
+                        &quot;Sito Aziendale&quot; dei miei servizi. Il punto non era fare
                         l&apos;ennesima brochure di vino — foto di vigneto al tramonto,
                         serif dorato, &quot;la nostra passione dal 1968&quot; — ma un
                         <strong> archivio</strong>: ogni vino è una scheda catalogata, ogni
@@ -833,7 +838,7 @@ export const projects: Project[] = [
                     </p>
                     <p>
                         Un case study personale, non un incarico commissionato: la fascia
-                        &quot;Sito Vetrina&quot; del mio listino, portata al limite. Il punto
+                        &quot;Sito Vetrina&quot; dei miei servizi, portata al limite. Il punto
                         di partenza non era una griglia di card qualunque ma un vero foglio
                         flash da studio — carta chiara, inchiostro nero, un solo colore
                         d&apos;accento: il viola da stencil transfer, quello del ricalco
@@ -892,7 +897,7 @@ export const projects: Project[] = [
                     </p>
                     <p>
                         Un case study personale, non un incarico commissionato: la fascia
-                        &quot;Landing Page&quot; del mio listino, per un evento inventato di
+                        &quot;Landing Page&quot; dei miei servizi, per un evento inventato di
                         osservazione delle Geminidi sul Piano di Lorica, in Sila. L&apos;idea
                         di partenza era trattare la pagina come una vera carta del cielo,
                         non l&apos;ennesima one-page a sezioni impilate.

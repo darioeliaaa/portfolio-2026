@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------
-   Sezioni: titoli, skills, progetti, chi sono, tariffe, contatti
+   Sezioni: titoli, skills, progetti, chi sono, servizi, contatti
    ------------------------------------------------------------------ */
 
 /* titolo: parola a contorno enorme + titolo pieno sovrapposto */
@@ -47,7 +47,7 @@
     padding-left: 2px;
 }
 .skills__lead,
-.pricing__lead {
+.services__lead {
     grid-column: 2 / 4;
     margin: 0;
     max-width: 38ch;
@@ -145,7 +145,7 @@
 
 @media (max-width: 760px) {
     .skills__lead,
-    .pricing__lead {
+    .services__lead {
         grid-column: 1;
         margin-top: 10px;
     }
@@ -1205,16 +1205,16 @@
     }
 }
 
-/* ---------------- Tariffe ---------------- */
+/* ---------------- Servizi ---------------- */
 
-.pricing {
+.services {
     padding-bottom: 12vh;
 }
-.pricing__intro {
+.services__intro {
     margin-bottom: 8vh;
     align-items: start;
 }
-.pricing__intro .label {
+.services__intro .label {
     margin: 4px 0 0;
     padding-left: 2px;
 }
@@ -1280,7 +1280,7 @@
     margin-right: 8px;
     color: var(--fg-3);
 }
-.plan__price {
+.plan__cta {
     display: grid;
     justify-items: end;
     align-content: start;
@@ -1288,15 +1288,6 @@
     padding-right: 2px;
     text-align: right;
     font-size: 15px;
-}
-.plan__price p {
-    margin: 0;
-}
-.plan__price strong {
-    font-weight: 500;
-    font-size: clamp(40px, 4vw, 72px);
-    letter-spacing: -0.055em;
-    line-height: 1;
 }
 .care {
     margin-top: 6vh;
@@ -1317,11 +1308,40 @@
     margin-top: 14px !important;
     font-size: 13px;
 }
-.care .plan__price {
+.care .plan__cta {
     padding-right: 18px;
 }
-.care__nohidden {
-    font-size: 14px;
+
+/* l'invito a scrivere, dove prima c'erano le cifre */
+.services__talk {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    margin-top: 14vh;
+    padding-inline: var(--side);
+    text-align: center;
+}
+.services__talk h3 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(40px, 5vw, 84px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+.services__talk p {
+    margin: 0;
+    max-width: 52ch;
+    font-size: 17px;
+    color: var(--fg-2);
+}
+.services__talk-cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
 }
 
 @media (max-width: 760px) {
@@ -1333,7 +1353,7 @@
     .care__what {
         padding-inline: 2px;
     }
-    .plan__price {
+    .plan__cta {
         justify-items: start;
         text-align: left;
         padding-left: 2px;
@@ -1343,7 +1363,7 @@
         padding-inline: 16px;
     }
     .care__name,
-    .care .plan__price {
+    .care .plan__cta {
         padding-inline: 0;
     }
 }
@@ -1623,7 +1643,7 @@
     font-size: 18px;
 }
 
-/* ---------------- Caroselli su telefono: progetti e tariffe ---------------- */
+/* ---------------- Caroselli su telefono: progetti e servizi ---------------- */
 
 .ccount {
     display: none;
@@ -1666,7 +1686,7 @@
         padding: 22px 18px 24px;
         border: 1px solid var(--rule-strong);
     }
-    .plan .plan__price {
+    .plan .plan__cta {
         margin-top: auto;
         padding-top: 8px;
     }

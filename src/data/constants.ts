@@ -74,8 +74,8 @@ const DESCRIZIONI: Record<SkillNames, string> = {
     [SkillNames.DOCKER]: "Tripify gira con Docker Compose: ogni servizio nel suo container, tutto con un comando 🐳",
     [SkillNames.MAVEN]: "Gestisce build e dipendenze dei servizi Spring Boot di Tripify 📦",
     [SkillNames.VERCEL]: "Ci pubblico i miei siti Angular e Next.js, da Ohimà a questo portfolio ▲",
-    [SkillNames.RENDER]: "Ci ho messo online il backend della prima versione di Ohimà (scritto da un collega) ☁️",
-    [SkillNames.NEON]: "Il PostgreSQL serverless che ospitava i dati della prima versione di Ohimà ⚡",
+    [SkillNames.RENDER]: "Ci ho messo online un backend Spring Boot ☁️",
+    [SkillNames.NEON]: "Il PostgreSQL serverless che ho collegato a un backend Spring Boot ⚡",
     [SkillNames.CLOUDFLARE]: "Il tunnel che espone in HTTPS lo stack Docker di Tripify verso l'esterno 🚇",
 };
 
@@ -120,8 +120,8 @@ const DESCRIPTIONS_EN: Record<SkillNames, string> = {
     [SkillNames.DOCKER]: "Tripify runs on Docker Compose: each service in its container, all with one command 🐳",
     [SkillNames.MAVEN]: "Handles builds and dependencies for Tripify's Spring Boot services 📦",
     [SkillNames.VERCEL]: "Where I publish my Angular and Next.js sites, from Ohimà to this portfolio ▲",
-    [SkillNames.RENDER]: "Where I put the backend of Ohimà's first version online (written by a colleague) ☁️",
-    [SkillNames.NEON]: "The serverless PostgreSQL that held the data of Ohimà's first version ⚡",
+    [SkillNames.RENDER]: "Where I put a Spring Boot backend online ☁️",
+    [SkillNames.NEON]: "The serverless PostgreSQL I connected to a Spring Boot backend ⚡",
     [SkillNames.CLOUDFLARE]: "The tunnel that exposes Tripify's Docker stack over HTTPS 🚇",
 };
 

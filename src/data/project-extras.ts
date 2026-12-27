@@ -119,17 +119,17 @@ export const PROJECT_EXTRAS: Record<string, ProjectExtras> = {
     gotcha: {
         year: { it: "2026, in corso", en: "2026, in progress" },
         team: { it: "Da solo · tesi triennale, Unical", en: "Solo · bachelor's thesis, Unical" },
-        mine: { it: "Tutto: agenti, sandbox, backend e dashboard", en: "All of it: agents, sandbox, backend and dashboard" },
+        mine: { it: "Tutto il progetto, dagli agenti alla dashboard: lo sto costruendo ora", en: "The whole project, from the agents to the dashboard: I'm building it now" },
         stats: [
-            { value: "9", label: { it: "agenti AI", en: "AI agents" } },
+            { value: "9", label: { it: "agenti AI nel sistema completo", en: "AI agents in the complete system" } },
             { value: "1", label: { it: "test che fallisce per ogni bug segnalato", en: "failing test behind every reported bug" } },
             { value: "0", label: { it: "accessi alla rete dalla sandbox", en: "network access from the sandbox" } },
             { value: "0 €", label: { it: "di costi: piani gratuiti e modelli locali", en: "running cost: free tiers and local models" } },
         ],
         arch: {
             intro: {
-                it: "Un solo motore di revisione, usato in due modi: da una GitHub Action a ogni pull request e a mano dalla dashboard. Il codice da provare gira sempre in un container senza rete.",
-                en: "One review engine, used two ways: by a GitHub Action on every pull request and by hand from the dashboard. The code under test always runs in a container with no network.",
+                it: "Come sarà il sistema completo: un solo motore di revisione, usato in due modi: da una GitHub Action a ogni pull request e a mano dalla dashboard. Il codice da provare gira sempre in un container senza rete.",
+                en: "What the complete system will look like: one review engine, used two ways: by a GitHub Action on every pull request and by hand from the dashboard. The code under test always runs in a container with no network.",
             },
             layers: [
                 {
@@ -357,19 +357,19 @@ export const PROJECT_EXTRAS: Record<string, ProjectExtras> = {
     ohima: {
         year: { it: "2026, lo seguo ancora", en: "2026, still maintained" },
         team: { it: "Da solo, per un cliente", en: "Solo, for a client" },
-        mine: { it: "Tutto: il sito, le pizze disegnate dal codice e il gestionale dietro", en: "All of it: the site, the pizzas drawn in code and the admin backend behind it" },
+        mine: { it: "Tutto il front-end: il sito, le animazioni e le pizze disegnate dal codice", en: "The whole front end: the site, the animations and the pizzas drawn in code" },
         stats: [
             { value: "47", label: { it: "voci nel menu, in 6 categorie", en: "menu items, in 6 categories" } },
             { value: "38", label: { it: "ingredienti che il sito sa disegnare", en: "toppings the site can draw" } },
             { value: "0", label: { it: "foto delle pizze: le disegna il codice dagli ingredienti", en: "pizza photos: code draws them from the toppings" } },
-            { value: "1", label: { it: "gestionale pensato per più locali", en: "admin backend built for more than one venue" } },
+            { value: "4", label: { it: "pagine: home, menu, chi siamo e privacy", en: "pages: home, menu, about and privacy" } },
         ],
         arch: {
-            intro: { it: "Il sito che vedi legge il menu e disegna ogni pizza dai suoi ingredienti. Dietro c'è un gestionale in Spring Boot pensato per più attività (menu, ordini, prenotazioni, orari): questo locale per ora non lo usa.", en: "The site you see reads the menu and draws every pizza from its toppings. Behind it sits a Spring Boot admin backend built for several businesses (menu, orders, bookings, opening hours): this venue doesn't use it yet." },
+            intro: { it: "Tutto gira nel browser: il sito legge il menu da un suo file e disegna ogni pizza dagli ingredienti scritti accanto al nome.", en: "Everything runs in the browser: the site reads the menu from one of its own files and draws every pizza from the toppings listed next to its name." },
             layers: [
-                { label: { it: "Sito", en: "Site" }, nodes: [{ name: "Angular su Vercel", note: { it: "menu, storia, dove trovarci", en: "menu, story, how to find us" }, mine: true }, { name: "Disegno delle pizze", note: { it: "SVG generato dagli ingredienti", en: "SVG generated from the toppings" }, mine: true }] },
-                { label: { it: "Gestionale", en: "Admin" }, nodes: [{ name: "Spring Boot su Render", note: { it: "menu, ordini, prenotazioni, orari", en: "menu, orders, bookings, hours" }, mine: true }, { name: "JWT e passkey", note: { it: "accesso del proprietario", en: "owner sign-in" }, mine: true }] },
-                { label: { it: "Dati", en: "Data" }, nodes: [{ name: "PostgreSQL su Neon", note: { it: "un database per più locali", en: "one database for several venues" }, mine: true }] },
+                { label: { it: "Pagine", en: "Pages" }, nodes: [{ name: "Angular su Vercel", note: { it: "home, menu, chi siamo", en: "home, menu, about" } }, { name: "Storia della pizza", note: { it: "animazione guidata dallo scroll", en: "scroll-driven animation" } }] },
+                { label: { it: "Disegno", en: "Drawing" }, nodes: [{ name: "Pizze in SVG", note: { it: "generate dagli ingredienti", en: "generated from the toppings" } }] },
+                { label: { it: "Dati", en: "Data" }, nodes: [{ name: "Menu in TypeScript", note: { it: "un file, nessun server", en: "one file, no server" } }] },
             ],
         },
         code: [

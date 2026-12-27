@@ -3,7 +3,7 @@ import Skills from "@/components/skills";
 import Projects from "@/components/projects";
 import CircleReveal from "@/components/circle-reveal";
 import About from "@/components/about";
-import Pricing from "@/components/pricing";
+import Services from "@/components/services";
 import Contact from "@/components/contact";
 
 export default function Home() {
@@ -15,7 +15,7 @@ export default function Home() {
             <Projects />
             <CircleReveal mode="out" />
             <About />
-            <Pricing />
+            <Services />
             <Contact />
         </>
     );

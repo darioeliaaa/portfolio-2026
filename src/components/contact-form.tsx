@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { z } from "zod";
-import { planByName, subjectForPlan } from "@/data/pricing-plans";
+import { serviceByName, subjectForService } from "@/data/services";
 import { toast } from "@/lib/ui";
 import { useLang } from "@/lib/i18n";
 
@@ -54,36 +54,36 @@ export default function ContactForm() {
     const honeypot = useRef<HTMLInputElement>(null);
     const messageRef = useRef<HTMLTextAreaElement>(null);
 
-    const applyPlan = useCallback((planName: string) => {
-        if (planName === "Manutenzione & Hosting") {
+    const applyService = useCallback((name: string) => {
+        if (name === "Manutenzione & Hosting") {
             setSubject("Manutenzione o restyling");
             setMessage(
                 document.documentElement.getAttribute("data-lang") === "en"
-                    ? "I'm interested in the Maintenance & Hosting package (€50/month).\n\n"
-                    : "Mi interessa il pacchetto Manutenzione & Hosting (50€/mese).\n\n",
+                    ? "I'm interested in Maintenance & Hosting.\n\n"
+                    : "Mi interessa la Manutenzione & Hosting.\n\n",
             );
         } else {
-            const plan = planByName(planName);
-            if (!plan) return;
-            setSubject(subjectForPlan(plan.name));
+            const service = serviceByName(name);
+            if (!service) return;
+            setSubject(subjectForService(service.name));
             setMessage(
                 document.documentElement.getAttribute("data-lang") === "en"
-                    ? `I'd like a quote for: ${plan.en.name} (from ${plan.price}).\n\n`
-                    : `Vorrei un preventivo per: ${plan.name} (da ${plan.price}).\n\n`,
+                    ? `I'd like to talk about: ${service.en.name}.\n\n`
+                    : `Vorrei parlarti di: ${service.name}.\n\n`,
             );
         }
         setSent(false);
         window.setTimeout(() => messageRef.current?.focus({ preventScroll: true }), 1500);
     }, []);
 
-    // dai bottoni di Tariffe, e da un link condiviso con ?piano=...
+    // dai bottoni di Servizi, e da un link condiviso con ?piano=...
     useEffect(() => {
-        const onPlan = (e: Event) => applyPlan((e as CustomEvent<string>).detail);
-        window.addEventListener("preventivo", onPlan);
+        const onService = (e: Event) => applyService((e as CustomEvent<string>).detail);
+        window.addEventListener("preventivo", onService);
         const fromUrl = new URLSearchParams(window.location.search).get("piano");
-        if (fromUrl) applyPlan(fromUrl);
-        return () => window.removeEventListener("preventivo", onPlan);
-    }, [applyPlan]);
+        if (fromUrl) applyService(fromUrl);
+        return () => window.removeEventListener("preventivo", onService);
+    }, [applyService]);
 
     const submit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();

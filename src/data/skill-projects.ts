@@ -10,7 +10,6 @@ import { SORTED_PROJECTS, type Project } from "./projects";
  */
 const ALIASES: Partial<Record<SkillNames, string[]>> = {
     [SkillNames.TAILWIND]: ["tailwind"],
-    [SkillNames.NEON]: ["neon db"],
     [SkillNames.CLOUDFLARE]: ["cloudflare"],
 };
 

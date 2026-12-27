@@ -36,7 +36,7 @@ export function toast(message: ToastMessage) {
     window.dispatchEvent(new CustomEvent<ToastMessage>("toast", { detail: message }));
 }
 
-/** Precompila il modulo contatti (usato dai pacchetti in Tariffe). */
-export function prefillContact(planName: string) {
-    window.dispatchEvent(new CustomEvent<string>("preventivo", { detail: planName }));
+/** Precompila il modulo contatti (usato dai bottoni in Servizi). */
+export function prefillContact(serviceName: string) {
+    window.dispatchEvent(new CustomEvent<string>("preventivo", { detail: serviceName }));
 }
