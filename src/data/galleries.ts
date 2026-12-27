@@ -1501,7 +1501,7 @@ export const galleries: Record<string, Gallery> = {
                 },
                 {
                     "label": "Servizi",
-                    "path": "/#servizi",
+                    "path": "/siti-web",
                     "w": 2880,
                     "h": 1800,
                     "rail": "/assets/gallery/portfolio/07-servizi-bfda7a69-1280.webp",

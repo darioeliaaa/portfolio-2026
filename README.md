@@ -22,6 +22,7 @@ npm run build      # build di produzione
 | Pagina di ogni progetto (`/progetti/ohima`, …), generata dagli stessi dati | `src/app/progetti/[slug]/page.tsx` |
 | Gallerie delle schermate | `src/data/galleries.ts` + `public/assets/gallery/` |
 | Servizi (senza prezzi: il file è pubblico) | `src/data/services.ts` |
+| Pagina per i clienti `/siti-web` | `src/components/business-page.tsx` |
 | Curriculum (pagina /cv) | `src/app/cv/cv-data.ts` + `public/Dario_Elia_CV.pdf` |
 | Scena 3D (il MacBook della prima schermata) | `src/three/` |
 | Stile | `src/app/base.css`, `site.css`, `sections.css` |

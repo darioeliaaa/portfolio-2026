@@ -78,6 +78,11 @@ const config = {
     /** ⚠️ Inserisci qui la tua email pubblica per attivarne la visualizzazione. */
     email: "",
     /**
+     * Numero WhatsApp per chi ha un'attività, con prefisso e senza "+" né spazi
+     * (es. "393331234567"). Vuoto = niente bottone.
+     */
+    whatsapp: "393274559191",
+    /**
      * Link Calendly per una call conoscitiva telefonica. Vuoto = niente
      * bottone: mai un link morto pubblicato per errore.
      */

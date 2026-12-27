@@ -1304,10 +1304,6 @@
     align-content: start;
     padding-left: 18px;
 }
-.care__foot {
-    margin-top: 14px !important;
-    font-size: 13px;
-}
 .care .plan__cta {
     padding-right: 18px;
 }
@@ -1321,6 +1317,7 @@
     padding-inline: var(--side);
     text-align: center;
 }
+.services__talk h2,
 .services__talk h3 {
     margin: 0;
     font-family: var(--font-serif);
@@ -1365,6 +1362,147 @@
     .care__name,
     .care .plan__cta {
         padding-inline: 0;
+    }
+}
+
+/* ---------------- Pagina per i clienti (/siti-web) ---------------- */
+
+.biz {
+    padding: calc(var(--header-h) + 12vh) var(--side) 0;
+}
+.biz__eyebrow {
+    margin: 0 0 24px;
+}
+.biz__title {
+    margin: 0;
+    font-size: clamp(44px, 8.2vw, 150px);
+    font-weight: 500;
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+}
+.biz__title em {
+    display: block;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+}
+.biz__intro {
+    margin: 6vh 0 0 var(--col);
+}
+.biz__lead {
+    margin: 0 0 26px;
+    max-width: 34ch;
+    font-size: clamp(20px, 1.8vw, 28px);
+    line-height: 1.35;
+}
+.biz__cta,
+.biz-works__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.biz__note {
+    margin: 16px 0 0;
+    font-size: 15px;
+}
+.biz__h2 {
+    margin: 0 0 32px;
+    font-size: clamp(26px, 2.6vw, 44px);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+}
+.biz-works {
+    padding: 16vh var(--side) 0;
+}
+.biz-works ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.biz-works__img {
+    display: block;
+    margin-bottom: 18px;
+    border: 1px solid var(--rule-strong);
+    background: var(--bg-2);
+}
+.biz-works__img img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+}
+.biz-works li > .mono {
+    margin: 0 0 6px;
+}
+.biz-works h3,
+.biz-steps h3 {
+    margin: 0 0 12px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(32px, 2.8vw, 48px);
+    line-height: 1;
+    letter-spacing: -0.015em;
+}
+.biz-works__text {
+    margin: 0 0 18px;
+    max-width: 48ch;
+    font-size: 17px;
+    color: var(--fg-2);
+}
+.biz-steps {
+    padding-block: 16vh;
+}
+.biz-steps ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0 var(--side);
+    padding: 0;
+    list-style: none;
+}
+.biz-steps li {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    padding: 28px 32px 34px 2px;
+    border-top: 1px solid var(--rule-strong);
+}
+.biz-steps li p {
+    margin: 0;
+    max-width: 44ch;
+    font-size: 17px;
+    color: var(--fg-2);
+}
+/* in home, l'invito che porta a questa pagina */
+.biz-teaser {
+    padding-block: 4vh 18vh;
+}
+
+@media (max-width: 760px) {
+    .biz {
+        padding-top: calc(var(--header-h) + 7vh);
+    }
+    .biz__intro {
+        margin: 32px 0 0;
+    }
+    .biz__cta .btn {
+        height: 46px;
+    }
+    .biz-works {
+        padding-top: 11vh;
+    }
+    .biz-works ul,
+    .biz-steps ol {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .biz-steps {
+        padding-block: 12vh;
     }
 }
 

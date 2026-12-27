@@ -1,5 +1,7 @@
 import { config } from "@/data/config";
 import {
+    AVAILABILITY,
+    CASE_MORE,
     CASE_NOTE,
     CASE_STUDIES,
     EDUCATION_CV,
@@ -12,7 +14,6 @@ import {
     ROLE_LINE,
     SKILL_GROUPS,
     UNI_PROJECTS,
-    WORK_STYLE,
     type Card,
     type Entry,
     type Part,
@@ -159,6 +160,9 @@ export default function CvView() {
                 {CASE_STUDIES.map((c) => (
                     <CardView key={c.title} c={c} />
                 ))}
+                <p className="cv__entry">
+                    <Parts parts={CASE_MORE} />
+                </p>
                 <CardView c={PORTFOLIO_CARD} />
             </Block>
             <Block title="Competenze">
@@ -192,8 +196,8 @@ export default function CvView() {
                     ))}
                 </dl>
             </Block>
-            <Block title="Come lavoro">
-                <p>{WORK_STYLE}</p>
+            <Block title="Disponibilità">
+                <p>{AVAILABILITY}</p>
             </Block>
             <p className="cv__gdpr cols">
                 <span />

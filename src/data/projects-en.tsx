@@ -169,7 +169,7 @@ export const PROJECTS_EN: Record<string, ProjectEn> = {
                         <li><strong>Data:</strong>{" "}the catalogue is read from the Google Sheet with a read-only service account. A protected check page flags badly written rows before they reach the site.</li>
                         <li><strong>Orders and reviews:</strong>{" "}go through a site API that validates the data and blocks bots, then reach a Google Apps Script that writes them to the sheet and sends the emails.</li>
                         <li><strong>SEO:</strong>{" "}structured data for products, shop and FAQ, a sitemap with both languages, hreflang and social previews.</li>
-                        <li><strong>Tests:</strong>{" "}automated tests on orders, reviews and addresses, plus a check of every page on phone and desktop before each release.</li>
+                        <li><strong>Server-side checks:</strong>{" "}every order is checked again against the current catalogue, and repeated submissions from the same address are limited.</li>
                     </ul>
                 </div>
             );

@@ -10,8 +10,8 @@ import SectionTitle from "./section-title";
 import { useLang, useT } from "@/lib/i18n";
 
 const MAINTENANCE = {
-    it: ["Rinnovo dominio", "Frontend (Vercel)", "Backend (Render)*", "Database (Neon)*"],
-    en: ["Domain renewal", "Frontend (Vercel)", "Backend (Render)*", "Database (Neon)*"],
+    it: ["Rinnovo del tuo indirizzo web", "Sito online e aggiornato", "Server e dati, se il progetto li usa"],
+    en: ["Renewal of your web address", "Site online and up to date", "Server and data, if the project uses them"],
 };
 
 export default function Services() {
@@ -75,8 +75,8 @@ export default function Services() {
                 <div className="care__what">
                     <p>
                         {t(
-                            "Sei libero di gestire l'infrastruttura del tuo sito in totale autonomia. Se invece non vuoi preoccuparti di rinnovi, server e configurazioni, me ne occupo interamente io, e tu ti dedichi alla tua attività.",
-                            "You're free to run your site's infrastructure entirely on your own. If you'd rather not deal with renewals, servers and configuration, I take care of all of it, and you get on with your business.",
+                            "Il sito è tuo e puoi gestirlo da solo. Se invece non vuoi pensare a rinnovi e aspetti tecnici, me ne occupo io, e tu ti dedichi alla tua attività.",
+                            "The site is yours and you can run it yourself. If you'd rather not think about renewals and technical details, I take care of them, and you get on with your business.",
                         )}
                     </p>
                     <ul>
@@ -84,12 +84,6 @@ export default function Services() {
                             <li key={m}>{m}</li>
                         ))}
                     </ul>
-                    <p className="care__foot muted">
-                        {t(
-                            "*Backend e Database sono inclusi e configurati solo per i progetti che ne richiedono l'utilizzo (es. E-Commerce o Web App).",
-                            "*Backend and database are included and set up only for projects that need them (e.g. e-commerce or web apps).",
-                        )}
-                    </p>
                 </div>
                 <div className="plan__cta">
                     <button

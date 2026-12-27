@@ -10,7 +10,7 @@ import { config } from "@/data/config";
  * probabilmente serve anche il banner per il consenso.
  */
 
-const UPDATED = "1 dicembre 2026";
+const UPDATED = "28 dicembre 2026";
 const contact = config.contactEmail;
 
 export const metadata: Metadata = {
@@ -159,7 +159,7 @@ export default function PrivacyPage() {
                         stesso sito, non da servizi esterni.
                     </p>
                     <p>
-                        I link verso GitHub, LinkedIn, Instagram e Calendly portano su siti esterni: quando ci clicchi
+                        I link verso GitHub, LinkedIn, Instagram, WhatsApp e Calendly portano su siti esterni: quando ci clicchi
                         valgono le loro regole sulla privacy, non queste.
                     </p>
                 </section>

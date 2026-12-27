@@ -259,9 +259,9 @@ export default function Stage() {
                     <div className="hero__side hero__side--right">
                         <p className="hero__tagline">{t(config.tagline, config.taglineEn)}</p>
                         <div className="hero__cta">
-                            <a href="#contatti" onClick={go("contatti")} className="btn btn--solid">
-                                {t("Lavoriamo insieme", "Let's work together")}
-                            </a>
+                            <Link href="/siti-web" className="btn btn--solid">
+                                {t("Hai un'attività?", "Run a business?")} <span aria-hidden>→</span>
+                            </Link>
                             <a href="#progetti" onClick={go("progetti")} className="btn">
                                 {t("Guarda i progetti", "See the work")} <span aria-hidden>↓</span>
                             </a>

@@ -9,11 +9,12 @@ import { lockScroll, scrollToId } from "@/lib/scroll";
 import { getTheme, setTheme, toast, type Theme } from "@/lib/ui";
 import { useLang, useT } from "@/lib/i18n";
 
-const NAV = [
+/** `page`: la voce porta a una pagina sua, non a una sezione della home. */
+const NAV: { id: string; label: string; en: string; page?: string }[] = [
     { id: "skills", label: "Skills", en: "Skills" },
     { id: "progetti", label: "Progetti", en: "Work" },
     { id: "chi-sono", label: "Chi sono", en: "About" },
-    { id: "servizi", label: "Servizi", en: "Services" },
+    { id: "servizi", label: "Servizi", en: "Services", page: "/siti-web" },
     { id: "contatti", label: "Contatti", en: "Contact" },
 ];
 
@@ -76,7 +77,8 @@ export default function SiteHeader() {
     }, [open]);
 
     const go = (id: string) => (e: React.MouseEvent) => {
-        if (!home) return; // da /cv il link porta alla home con l'ancora
+        // la sezione non è in questa pagina (es. da /cv): il link porta alla home con l'ancora
+        if (!home && !document.getElementById(id)) return;
         e.preventDefault();
         setOpen(false);
         // chiudendo il menu lo scroll si sblocca nel frame dopo
@@ -98,17 +100,28 @@ export default function SiteHeader() {
                     Dario Elia
                 </Link>
                 <nav className="site-header__nav" aria-label={t("Sezioni", "Sections")}>
-                    {NAV.map((n) => (
-                        <a
-                            key={n.id}
-                            href={`/#${n.id}`}
-                            onClick={go(n.id)}
-                            className={"paren" + (current === n.id ? " is-current" : "")}
-                            aria-current={current === n.id ? "true" : undefined}
-                        >
-                            {t(n.label, n.en)}
-                        </a>
-                    ))}
+                    {NAV.map((n) =>
+                        n.page ? (
+                            <Link
+                                key={n.id}
+                                href={n.page}
+                                className={"paren" + (pathname === n.page || (home && current === n.id) ? " is-current" : "")}
+                                aria-current={pathname === n.page ? "page" : undefined}
+                            >
+                                {t(n.label, n.en)}
+                            </Link>
+                        ) : (
+                            <a
+                                key={n.id}
+                                href={`/#${n.id}`}
+                                onClick={go(n.id)}
+                                className={"paren" + (home && current === n.id ? " is-current" : "")}
+                                aria-current={home && current === n.id ? "true" : undefined}
+                            >
+                                {t(n.label, n.en)}
+                            </a>
+                        ),
+                    )}
                 </nav>
                 <div className="site-header__end">
                     <button
@@ -155,12 +168,24 @@ export default function SiteHeader() {
                     </button>
                 </div>
                 <nav className="menu__links" aria-label="Menu">
-                    {NAV.map((n, i) => (
-                        <a key={n.id} href={`/#${n.id}`} onClick={go(n.id)} style={{ ["--i" as string]: i }}>
-                            <span className="mono">{String(i + 1).padStart(2, "0")}</span>
-                            {t(n.label, n.en)}
-                        </a>
-                    ))}
+                    {NAV.map((n, i) => {
+                        const body = (
+                            <>
+                                <span className="mono">{String(i + 1).padStart(2, "0")}</span>
+                                {t(n.label, n.en)}
+                            </>
+                        );
+                        const style = { ["--i" as string]: i };
+                        return n.page ? (
+                            <Link key={n.id} href={n.page} onClick={() => setOpen(false)} style={style}>
+                                {body}
+                            </Link>
+                        ) : (
+                            <a key={n.id} href={`/#${n.id}`} onClick={go(n.id)} style={style}>
+                                {body}
+                            </a>
+                        );
+                    })}
                     <Link href="/cv" onClick={() => setOpen(false)} style={{ ["--i" as string]: NAV.length }}>
                         <span className="mono">{String(NAV.length + 1).padStart(2, "0")}</span>
                         {t("Curriculum", "Résumé")}

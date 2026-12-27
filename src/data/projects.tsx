@@ -232,7 +232,7 @@ export const projects: Project[] = [
                         <li><strong>Dati:</strong>{" "}il catalogo si legge dal foglio Google con un account di servizio in sola lettura. Una pagina di controllo protetta segnala le righe scritte male prima che finiscano sul sito.</li>
                         <li><strong>Ordini e recensioni:</strong>{" "}passano da un&apos;API del sito che controlla i dati e blocca i bot, poi arrivano a uno script Google Apps Script che li scrive nel foglio e manda le email.</li>
                         <li><strong>SEO:</strong>{" "}dati strutturati per prodotti, negozio e FAQ, sitemap con le due lingue, hreflang e anteprime per i social.</li>
-                        <li><strong>Test:</strong>{" "}prove automatiche su ordini, recensioni e indirizzi, più un controllo di tutte le pagine su telefono e computer prima di ogni pubblicazione.</li>
+                        <li><strong>Controlli sul server:</strong>{" "}ogni ordine viene ricontrollato con il catalogo del momento, e c&apos;è un limite agli invii ripetuti dallo stesso indirizzo.</li>
                     </ul>
                 </div>
             );
